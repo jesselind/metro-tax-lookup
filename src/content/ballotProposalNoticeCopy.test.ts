@@ -5,7 +5,11 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  BALLOT_PROPOSAL_NOTICE_DISCLOSURE,
+  BALLOT_PROPOSAL_NOTICE_DISCLOSURE_URGENT,
   BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER,
+  HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_LABEL,
+  HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL,
   ballotProposalParcelImpactClosedLine,
   homeBallotProposalNoticeJumpLabel,
 } from "@/content/ballotProposalNoticeCopy";
@@ -34,5 +38,25 @@ describe("ballotProposalParcelImpactClosedLine", () => {
     );
     expect(BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER).toMatch(/election notice/i);
     expect(BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER).toMatch(/not your tax bill/i);
+  });
+});
+
+describe("ballot proposal Notice disclosure labels", () => {
+  it("uses past tense for archive and present tense for live urgency", () => {
+    expect(BALLOT_PROPOSAL_NOTICE_DISCLOSURE).toBe(
+      "See what was on the ballot",
+    );
+    expect(BALLOT_PROPOSAL_NOTICE_DISCLOSURE_URGENT).toBe(
+      "See what's on the ballot",
+    );
+  });
+
+  it("uses quiet post-election home jump and nav labels", () => {
+    expect(HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_LABEL).toBe(
+      "2026 election results",
+    );
+    expect(HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL).toBe(
+      HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_LABEL,
+    );
   });
 });

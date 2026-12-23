@@ -1,12 +1,14 @@
 {
   "version": 2,
-  "prototypeNote": "Structured authority-chain records with explicit family (school | county | metro | fire | library | city | municipal_gid | regional_transportation | local_levy | urban_drainage | conservation | law_enforcement | water_quality). Resident wording is built from levyAuthorityChainTemplates.ts master trail + family packs; inject facts and sources only. Authoring: docs/levy-explainer-authoring.md.",
+  "prototypeNote": "Structured authority-chain records with explicit family (school | county | metro | fire | library | city | municipal_gid | regional_transportation | local_levy | urban_drainage | conservation | law_enforcement | water_quality | park_recreation). Resident wording is built from levyAuthorityChainTemplates.ts master trail + family packs; inject facts and sources only. Authoring: docs/levy-explainer-authoring.md.",
   "allowedInlineTermIds": [
     "term-mill-levy",
     "term-mills",
     "term-debt-free-schools-mill-levy",
     "term-bonds",
     "term-tabor",
+    "term-gallagher-amendment",
+    "term-sigma",
     "term-de-brucing",
     "term-eligible-electors",
     "term-aggregate-debt",
@@ -1289,6 +1291,262 @@
       "openGapIds": [
         "water-quality-temporary-mill-reduction",
         "water-quality-fees-separate"
+      ]
+    },
+    {
+      "id": "south-suburban-park-recreation-authority-chain",
+      "family": "park_recreation",
+      "match": {
+        "registryId": "south-suburban-park-recreation"
+      },
+      "authority": {
+        "displayName": "South Suburban Park and Recreation District",
+        "countyListName": "S SUBURBAN PARK & REC",
+        "governingBody": "board",
+        "whoGetsBody": "This district's property-tax revenue pays for parks, trails, open space, playgrounds, recreation facilities, and recreation programs in its service area."
+      },
+      "summarySource": {
+        "text": "According to official certified election results",
+        "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2019/Arapahoe_Official%20Election%20Summary%20Report.pdf#page=10"
+      },
+      "summary": {
+        "headlineIssues": [
+          "7A"
+        ],
+        "headlineElection": "November 2019",
+        "headlineNote": ": Adjust the mill levy to offset Gallagher Amendment assessment-rate cuts",
+        "summaryTermId": "term-gallagher-amendment",
+        "summaryTermMatch": "Gallagher Amendment",
+        "also": [
+          {
+            "issues": [
+              "4B",
+              "4C"
+            ],
+            "election": "November 2017",
+            "suffix": "to extend the 1 mill and 2 mill levies and authorize $46.86 million of debt"
+          }
+        ]
+      },
+      "countyOverlays": {
+        "douglas": {
+          "countyListName": "South Suburban Park & Recreation District"
+        }
+      },
+      "mills": {
+        "stepBody": "A 2017 vote extended existing mill levies and authorized general-obligation debt. A 2019 vote lets this district adjust its mill rate to offset state-mandated cuts to the residential assessment rate (the Gallagher Amendment). In November 2020, statewide Amendment B repealed those Gallagher Amendment rules from the Colorado Constitution. County tables show one total mill rate each year, not a separate line for each of those votes.",
+        "bodyTerms": [
+          {
+            "termId": "term-mill-levy",
+            "match": "mill rate"
+          },
+          {
+            "termId": "term-gallagher-amendment",
+            "match": "Gallagher Amendment"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "stepId": "ballot-4b-operations-mill",
+          "ballotIssue": "4B",
+          "kind": "operations_mill",
+          "electionMonthYear": "November 2017",
+          "titlePlain": "Extend the 1 mill and 2 mill levies in all future years",
+          "detail": "letting South Suburban Park and Recreation District extend its existing 1 mill levy (approved May 2010) and 2 mill levy (approved November 2014) in all future years, without raising tax rates or imposing any new tax, to pay operating and other expenses for parks, trails, recreation facilities, energy-saving equipment, and irrigation",
+          "ballotTextKind": "notice",
+          "ballotTextSource": {
+            "text": "2017 County Notice of Election (Ballot Issue 4B)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2017/Arapahoe%20County%20TABOR%20Notice%202017_FINAL.pdf#page=16"
+          },
+          "votes": {
+            "yes": "26,051",
+            "yesPct": "79.22%",
+            "no": "6,835",
+            "noPct": "20.78%"
+          },
+          "resultsSource": {
+            "text": "2017 Official Results (Ballot Issue 4B)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2017/ElectionSummaryReportRPT.pdf#page=11"
+          }
+        },
+        {
+          "stepId": "ballot-4c-bond",
+          "ballotIssue": "4C",
+          "kind": "bond",
+          "electionMonthYear": "November 2017",
+          "bodyLead": "also_approved",
+          "titlePlain": "Increase debt by $46.86 million for parks and recreation amenities",
+          "detail": "up to $46,860,000 (repayment capped at $61,657,541) for park and recreation amenities, including trail connections, energy and water upgrades, aging recreation facilities, a new indoor multi-generational facility with turf fields and pickleball courts, and playground and park improvements, and extending the May 2000 debt-service tax to repay this debt. The ballot said that tax was not expected to increase the then 1.163 mill debt-service levy, but that the levy could be increased if necessary without a mill-rate cap",
+          "ballotTextKind": "notice",
+          "ballotTextSource": {
+            "text": "2017 County Notice of Election (Ballot Issue 4C)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2017/Arapahoe%20County%20TABOR%20Notice%202017_FINAL.pdf#page=18"
+          },
+          "supportingFacts": [
+            {
+              "label": "2019 general-obligation bonds issued",
+              "value": "The district's 2019 audit says that on October 16, 2019, it issued $40,285,000 of general-obligation bonds.",
+              "sources": [
+                {
+                  "text": "2019 South Suburban Park and Recreation District Annual Comprehensive Financial Report",
+                  "url": "https://www.ssprd.org/Portals/0/Accounting/2019_CAFR.pdf#page=17"
+                }
+              ]
+            },
+            {
+              "label": "General-obligation bonds still outstanding",
+              "value": "The district's 2025 audit reports $31,910,000 of general-obligation bonds outstanding at year-end 2025.",
+              "sources": [
+                {
+                  "text": "2025 South Suburban Park and Recreation District Annual Comprehensive Financial Report",
+                  "url": "https://www.ssprd.org/Portals/0/Accounting/2025-CAFR.pdf#page=27"
+                }
+              ]
+            }
+          ],
+          "votes": {
+            "yes": "22,935",
+            "yesPct": "69.81%",
+            "no": "9,917",
+            "noPct": "30.19%"
+          },
+          "resultsSource": {
+            "text": "2017 Official Results (Ballot Issue 4C)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2017/ElectionSummaryReportRPT.pdf#page=12"
+          },
+          "bodyTermId": "term-bonds",
+          "bodyTermMatch": "Bonds"
+        },
+        {
+          "stepId": "ballot-7a-operations-mill",
+          "ballotIssue": "7A",
+          "kind": "operations_mill",
+          "electionMonthYear": "November 2019",
+          "bodyLead": "also_approved",
+          "titlePlain": "Adjust the mill levy to offset Gallagher assessment-rate cuts",
+          "detail": "letting South Suburban Park and Recreation District adjust its mill levy up or down beginning in 2021 and annually thereafter if needed, without raising the 2020 tax levy rate, to offset revenue losses from state-mandated property-tax assessment-rate reductions (the Gallagher Amendment), so it can keep paying for parks, trails, recreation facilities, and recreation programs, so long as the district prepares annual audits of district expenditures",
+          "ballotTextKind": "notice",
+          "ballotTextSource": {
+            "text": "2019 County Notice of Election (Ballot Issue 7A)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2019/TABOR%20Notice_%202019_FINAL.pdf#page=32"
+          },
+          "supportingFacts": [
+            {
+              "label": "What the Gallagher Amendment required",
+              "value": "The official 2020 Blue Book said the Gallagher Amendment, adopted in 1982, required residential and nonresidential property to make up constant portions of total statewide taxable property. As home values grew faster, the residential assessment rate had to fall to keep that ratio.",
+              "sources": [
+                {
+                  "text": "2020 Blue Book analysis of Amendment B",
+                  "url": "https://content.leg.colorado.gov/sites/default/files/blue_book_english_for_web_2020_1.pdf#page=14"
+                }
+              ]
+            },
+            {
+              "label": "Amendment B (November 2020)",
+              "value": "Statewide Amendment B asked voters to repeal those Gallagher Amendment rules from the Colorado Constitution. The official Blue Book said a Yes vote repeals those rules, and a No vote leaves them in place. It also said that after a repeal, the legislature may lower assessment rates, and that raising them would need a vote of the people.",
+              "sources": [
+                {
+                  "text": "2020 Blue Book (Amendment B: What Your Vote Means)",
+                  "url": "https://content.leg.colorado.gov/sites/default/files/blue_book_english_for_web_2020_1.pdf#page=7"
+                }
+              ]
+            },
+            {
+              "label": "Arapahoe County certified totals (Amendment B)",
+              "value": "Yes: 187,427 (57.04%)\nNo: 141,139 (42.96%)",
+              "sources": [
+                {
+                  "text": "2020 Official Summary Report (Amendment B)",
+                  "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2020/2020%20General%20Official%20Summary%20Report.pdf#page=12"
+                }
+              ]
+            },
+            {
+              "label": "Statewide certified totals (Amendment B)",
+              "value": "Yes: 1,740,395 (57.52%)\nNo: 1,285,136 (42.48%)",
+              "sources": [
+                {
+                  "text": "Colorado Secretary of State 2020 General Election Results (Amendment B)",
+                  "url": "https://www.coloradosos.gov/pubs/elections/Results/Abstract/2020/general/amendProp.html"
+                }
+              ]
+            },
+            {
+              "label": "2020 public cast vote record (Ed Solomon)",
+              "valueTermId": "term-sigma",
+              "valueTermMatch": "above 11 sigma, about 1 in 10^28",
+              "value": "In a 2024 analysis submitted in a Nevada lawsuit (Andy Thompson v. Nevada Secretary of State), Ed Solomon said Arapahoe County's publicly posted 2020 cast vote record (a spreadsheet of how each ballot was recorded, without voter names) showed that among ballots recorded as voting for Trump for president, the share that voted No on Amendment B matched the share among ballots recorded as voting for Biden, and he said that match held in every consecutive stretch of 10,628 ballots listed in the file. He said other Colorado counties showed a large gap between those two shares on the same measure. He reported a simulation far beyond chance (above 11 sigma, about 1 in 10^28) and wrote that the 2020 Arapahoe results were \"artificially synthesized\" and that this was \"sufficient to assert mass algorithmic election fraud.\"",
+              "sources": [
+                {
+                  "text": "Nevada case exhibits (Ed Solomon), including 2024 Arapahoe CVR summary and later Arapahoe CVR files",
+                  "url": "https://drive.google.com/drive/folders/1yfHcPYe-jvdKzFdUImfwx3AsVphlefOI"
+                }
+              ]
+            },
+            {
+              "label": "2020 public cast vote record (Walter C. Daugherity)",
+              "value": "A May 2025 report edited by computer scientist Walter C. Daugherity (Texas A&M University, Senior Lecturer Emeritus) said the original public file's equal shares of No votes on Amendment B between ballots recorded as voting for Trump for president and ballots recorded as voting for Biden were \"statistically impossible.\" The report said a 2025 replacement file \"altered votes on 354,242\" of 354,247 ballot records, that the two files \"cannot both be correct,\" that hiding a column is redaction and rewriting votes is not, and that \"Altering votes in election records is a crime.\"",
+              "sources": [
+                {
+                  "text": "May 2025 report on Arapahoe County 2020 CVRs (Walter C. Daugherity, ed.)",
+                  "url": "https://kevinlundberg.com/wp-content/uploads/2025/05/2025-0526-Daugherity-Report.Final_.pdf"
+                }
+              ]
+            },
+            {
+              "label": "2020 public cast vote record (Arapahoe County Clerk)",
+              "value": "The Clerk's office said that in October 2024 a Yale University professor reported errors in the public 2020 CVR that likely occurred during redaction. The county's statement said, \"There was no tampering, no fraud, and no conspiracy.\" It said a cast vote record is created after votes are counted, audited, and certified, so it cannot change certified results; that redaction is required by law to protect voter anonymity; that a staff formatting error misaligned rows in the public copy only; and that the official CVR and certified 2020 results remain \"accurate, intact, and certified.\"",
+              "sources": [
+                {
+                  "text": "Clerk statement on the 2020 public CVR",
+                  "url": "https://www.arapahoeco.gov/news_detail_votes_T90_R1077.php"
+                },
+                {
+                  "text": "County statement on the 2020 public CVR",
+                  "url": "https://www.arapahoeco.gov/news_detail_votes_T90_R1078.php"
+                }
+              ]
+            },
+            {
+              "label": "District annual audits",
+              "value": "The district publishes Annual Comprehensive Financial Reports of its expenditures.",
+              "sources": [
+                {
+                  "text": "2025 South Suburban Park and Recreation District Annual Comprehensive Financial Report",
+                  "url": "https://www.ssprd.org/Portals/0/Accounting/2025-CAFR.pdf"
+                }
+              ]
+            }
+          ],
+          "bodyTermId": "term-gallagher-amendment",
+          "bodyTermMatch": "Gallagher Amendment",
+          "votes": {
+            "yes": "22,895",
+            "yesPct": "52.71%",
+            "no": "20,543",
+            "noPct": "47.29%"
+          },
+          "resultsSource": {
+            "text": "2019 Official Election Summary Report (Arapahoe County)",
+            "url": "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2019/Arapahoe_Official%20Election%20Summary%20Report.pdf#page=10"
+          }
+        }
+      ],
+      "budget": {
+        "authorityShortName": "South Suburban",
+        "detail": "lists a 2026 total of $122,353,724, including $38,868,088 from property taxes and $45,653,746 from program and facility fees. It shows 8.800 mills as 7.417 operations, 0.526 voter-approved adjustment, 0.158 abatements, and 0.699 general-obligation debt",
+        "factValue": "2026 Budget Summary",
+        "source": {
+          "text": "2026 South Suburban Park and Recreation District Budget Summary",
+          "url": "https://www.ssprd.org/Portals/0/2026%20Budget%20Summary%2011-12-25_ADA.pdf#page=5"
+        }
+      },
+      "howPeopleVotedStepBody": "Arapahoe County certified totals:",
+      "openGapIds": [
+        "no-fund-level-mill-split",
+        "multi-county-arapahoe-votes-only",
+        "gallagher-repealed-later-assessment-rate-laws"
       ]
     }
 

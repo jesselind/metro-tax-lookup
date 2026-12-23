@@ -310,6 +310,17 @@ export function ArapahoeSourcesAfterGap({
         </code>. The home address search shows the latest three Arapahoe-related
         trails from that file.
       </p>
+      <p className="mt-3 text-slate-700">
+        <strong className="font-semibold text-slate-900">
+          2026 election results:
+        </strong>{" "}
+        After the November 3, 2026 election, the Arapahoe home page keeps a
+        list of what voters were asked on property-tax measures. The Yes and
+        No figures there are what Arapahoe County published on November 4,
+        2026. They are not a certified Official Summary Report (the
+        county&apos;s final certified count), and they cover Arapahoe County
+        ballots only.
+      </p>
       {unlocatedAuthorityChainSources.length > 0 ? (
         <details
           id="authority-chain-unlocated-sources"

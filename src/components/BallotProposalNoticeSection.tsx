@@ -6,23 +6,16 @@
 "use client";
 
 /**
- * Ballot-proposal panel for a levy stack row during a county TABOR Notice period.
- *
- * Job: show what is on the ballot for this taxing authority, with Notice
- * dollars/mills and `#page=` cites. Curated data:
- * `public/data/arapahoe-ballot-proposal-notice.json`.
- * Product flag: `CountyFeatures.ballotProposalNotice`.
+ * Ballot-proposal panel for a levy stack row (live Notice urgency or past-tense
+ * archive). Curated data: `public/data/arapahoe-ballot-proposal-notice.json`.
+ * Flags: `ballotProposalNotice` (urgency) /
+ * `ballotProposalNoticeArchive` (home list + levy-detail archive).
  *
  * Used on the levy detail dialog and the home county Notice list (one component).
  *
- * Closed face (always visible):
- * 1. Red eyebrow (Proposed tax increase / revenue limit waiver) — larger type
- * 2. Election heading (unchanged date line)
- * 3. Punchy closed summary (Notice dollars / mills / waiver)
- * 4. Optional parcel impact (levy modal only): you'll pay $X more + disclaimer
- *    when Notice mills and assessed are known
- * 5. Collapsed disclosure (default closed) — flat measure body; numbered
- *    ordered list only when an authority has more than one measure
+ * Archive mode: past-tense closed face, neutral surface, no parcel "you'll pay
+ * $X more" line (that would imply the ask took effect). Published Yes/No sits
+ * in the same card as the ask (divider), not a second outer box.
  *
  * Surface chrome is locked in `toolFlowStyles.ts`
  * (`BALLOT_PROPOSAL_NOTICE_PANEL_URGENT_CLASS`, eyebrow classes) and
@@ -30,6 +23,7 @@
  */
 
 import { BallotProposalNoticeClosedFace } from "@/components/BallotProposalNoticeClosedFace";
+import { BallotProposalPublishedResultPanel } from "@/components/BallotProposalPublishedResultPanel";
 import { DisclosureSummary } from "@/components/DisclosureSummary";
 import {
   ballotProposalParcelAnnualImpactDollars,
@@ -39,6 +33,7 @@ import {
 import { renderBallotProposalNoticeWithInlineTerms } from "@/lib/ballotProposalNoticeInlineTerms";
 import {
   BALLOT_PROPOSAL_NOTICE_DISCLOSURE,
+  BALLOT_PROPOSAL_NOTICE_DISCLOSURE_URGENT,
   BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER,
   ballotProposalParcelImpactClosedLine,
 } from "@/content/ballotProposalNoticeCopy";
@@ -151,75 +146,98 @@ export function BallotProposalNoticeSection({
   className = "mt-4",
   parcelAssessedForImpact = null,
 }: Props) {
-  const urgent = entry.usesIncreaseTone;
-  const surface = urgent
+  const archive = entry.presentation === "archive";
+  const urgentSurface = !archive && entry.usesIncreaseTone;
+  const surface = urgentSurface
     ? BALLOT_PROPOSAL_NOTICE_PANEL_URGENT_CLASS
     : BALLOT_PROPOSAL_NOTICE_PANEL_NEUTRAL_CLASS;
   const headingId = `levy-detail-ballot-proposal-${entry.id}-heading`;
   const numberedList = entry.measures.length > 1;
   const idPrefix = `ballot-proposal-${entry.id}`;
-  const parcelImpactDollars = ballotProposalParcelAnnualImpactDollars({
-    measures: entry.measures,
-    assessed: parcelAssessedForImpact,
-  });
+  const parcelImpactDollars =
+    archive
+      ? null
+      : ballotProposalParcelAnnualImpactDollars({
+          measures: entry.measures,
+          assessed: parcelAssessedForImpact,
+        });
+  const disclosureLabel = archive
+    ? BALLOT_PROPOSAL_NOTICE_DISCLOSURE
+    : BALLOT_PROPOSAL_NOTICE_DISCLOSURE_URGENT;
 
   return (
-    <div
-      className={`${className} rounded-lg px-4 py-4 sm:px-5 sm:py-5 ${surface}`}
-      role="region"
-      aria-labelledby={headingId}
-    >
-      <BallotProposalNoticeClosedFace
-        eyebrow={entry.eyebrow}
-        heading={entry.heading}
-        summary={renderBallotProposalNoticeWithInlineTerms(
-          entry.summary,
-          `${idPrefix}-closed-summary`,
-        )}
-        headingId={headingId}
-      />
-      {parcelImpactDollars != null ? (
-        <div className="mt-2">
-          <p
-            className="text-base font-semibold leading-relaxed text-red-950 sm:text-lg"
-            aria-describedby={`${idPrefix}-parcel-impact-disclaimer`}
-          >
-            {ballotProposalParcelImpactClosedLine(parcelImpactDollars)}
-          </p>
-          <p
-            id={`${idPrefix}-parcel-impact-disclaimer`}
-            className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base"
-          >
-            {BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER}
-          </p>
-        </div>
-      ) : null}
+    <div className={className}>
+      <div
+        className={`rounded-lg px-4 py-4 sm:px-5 sm:py-5 ${surface}`}
+        role="region"
+        aria-labelledby={headingId}
+      >
+        <BallotProposalNoticeClosedFace
+          eyebrow={entry.eyebrow}
+          heading={entry.heading}
+          summary={renderBallotProposalNoticeWithInlineTerms(
+            entry.summary,
+            `${idPrefix}-closed-summary`,
+          )}
+          headingId={headingId}
+          tone={archive ? "neutral" : "urgent"}
+          showWarningIcon={!archive}
+        />
+        {parcelImpactDollars != null ? (
+          <div className="mt-2">
+            <p
+              className="text-base font-semibold leading-relaxed text-red-950 sm:text-lg"
+              aria-describedby={`${idPrefix}-parcel-impact-disclaimer`}
+            >
+              {ballotProposalParcelImpactClosedLine(parcelImpactDollars)}
+            </p>
+            <p
+              id={`${idPrefix}-parcel-impact-disclaimer`}
+              className="mt-1 text-sm leading-relaxed text-slate-700 sm:text-base"
+            >
+              {BALLOT_PROPOSAL_PARCEL_IMPACT_DISCLAIMER}
+            </p>
+          </div>
+        ) : null}
 
-      <details className="group mt-3 border-t border-red-600/30 pt-3">
-        <DisclosureSummary label={BALLOT_PROPOSAL_NOTICE_DISCLOSURE} />
-        {numberedList ? (
-          <ol className="mt-3 list-decimal space-y-4 pl-5 marker:font-semibold marker:text-red-800">
-            {entry.measures.map((measure) => (
-              <li key={measure.ballotIssue} className="pl-1">
+        <details className="group mt-3 border-t border-red-600/30 pt-3">
+          <DisclosureSummary label={disclosureLabel} />
+          {numberedList ? (
+            <ol className="mt-3 list-decimal space-y-4 pl-5 marker:font-semibold marker:text-red-800">
+              {entry.measures.map((measure) => (
+                <li key={measure.ballotIssue} className="pl-1">
+                  <MeasureBody
+                    measure={measure}
+                    idPrefix={`${idPrefix}-${measure.ballotIssue}`}
+                  />
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="mt-3">
+              {entry.measures.map((measure) => (
                 <MeasureBody
+                  key={measure.ballotIssue}
                   measure={measure}
                   idPrefix={`${idPrefix}-${measure.ballotIssue}`}
                 />
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <div className="mt-3">
-            {entry.measures.map((measure) => (
-              <MeasureBody
-                key={measure.ballotIssue}
-                measure={measure}
-                idPrefix={`${idPrefix}-${measure.ballotIssue}`}
-              />
-            ))}
-          </div>
-        )}
-      </details>
+              ))}
+            </div>
+          )}
+        </details>
+
+        {archive
+          ? entry.measures.map((measure) =>
+              measure.publishedResult ? (
+                <BallotProposalPublishedResultPanel
+                  key={`${entry.id}-${measure.ballotIssue}-published`}
+                  result={measure.publishedResult}
+                  ballotIssueLabel={measure.ballotIssueLabel}
+                />
+              ) : null,
+            )
+          : null}
+      </div>
     </div>
   );
 }

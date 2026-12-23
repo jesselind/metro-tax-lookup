@@ -86,7 +86,9 @@ export function authorityChainE2eCases(): AuthorityChainE2eCase[] {
             ? "Regional Transportation District"
             : record.id === "cherry-creek-basin-water-quality-authority-chain"
               ? "Cherry Creek Basin Water Quality Authority"
-              : undefined;
+              : record.id === "south-suburban-park-recreation-authority-chain"
+                ? "South Suburban Park & Recreation District"
+                : undefined;
       pushCase({
         levyLineCode: douglasCode,
         entry: buildLevyAuthorityChainEntry(record, {
@@ -293,10 +295,14 @@ export async function assertAuthorityChainPanel(
   }
 
   if (entry.openGaps.length > 0) {
-    await chain.locator("summary", { hasText: AUTHORITY_CHAIN_GAPS_DISCLOSURE }).click();
+    const gapsSummary = chain.locator("summary", {
+      hasText: AUTHORITY_CHAIN_GAPS_DISCLOSURE,
+    });
+    await gapsSummary.click();
+    const gapItems = gapsSummary.locator("xpath=..").getByRole("listitem");
     for (const gap of entry.openGaps) {
       await expect(
-        chain.getByText(gap.body.slice(0, 48), { exact: false }),
+        gapItems.filter({ hasText: gap.body.slice(0, 48) }),
       ).toBeVisible();
     }
   }

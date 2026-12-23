@@ -77,6 +77,27 @@ describe("crossCountyAuthorityRegistry", () => {
     ).toBe("udfcd-south-platte");
   });
 
+  it("resolves South Suburban Park and Recreation District levy codes and authority-chain entry", () => {
+    expect(
+      findCrossCountyAuthorityByCountyLevyCode("arapahoe", "4650")?.id,
+    ).toBe("south-suburban-park-recreation");
+    expect(
+      findCrossCountyAuthorityByCountyLevyCode("douglas", "4045")?.id,
+    ).toBe("south-suburban-park-recreation");
+    expect(
+      findLevyAuthorityChainEntry("S SUBURBAN PARK & REC", {
+        countyId: "arapahoe",
+        levyLineCode: "4650",
+      })?.id,
+    ).toBe("south-suburban-park-recreation-authority-chain");
+    expect(
+      findLevyAuthorityChainEntry("South Suburban Park & Recreation District", {
+        countyId: "douglas",
+        levyLineCode: "4045",
+      })?.id,
+    ).toBe("south-suburban-park-recreation-authority-chain");
+  });
+
   it("resolves Cherry Creek Basin Water Quality Authority levy codes and authority-chain entry", () => {
     expect(
       findCrossCountyAuthorityByCountyLevyCode("arapahoe", "4131")?.id,
@@ -203,6 +224,7 @@ describe("crossCountyAuthorityRegistry", () => {
       "udfcd-south-platte": { teId: "64174/1", lgId: "64174" },
       rtd: { teId: "64116/1", lgId: "64116" },
       "cherry-creek-basin-water-quality": { teId: "64187/1", lgId: "64187" },
+      "south-suburban-park-recreation": { teId: "64126/1", lgId: "64126" },
     };
 
     for (const row of authorities) {

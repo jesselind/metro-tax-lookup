@@ -1,0 +1,15 @@
+---
+description: For/Against and published Yes/No use ForAgainstContrastBar; do not invent a third layout
+globs: "**/ForAgainstContrastBar.tsx,**/TaborSupportOpposeBar.tsx,**/AmendmentBForAgainstBar.tsx,**/BallotProposalPublishedResultPanel.tsx,**/termDefinitionBodies.tsx,**/ballotProposalNoticeCopy.ts"
+alwaysApply: false
+---
+
+# For / Against contrast bars
+
+When adding or restyling For/Against, Support/Oppose, or published Yes/No faces:
+
+- Use **`ForAgainstContrastBar`** (or an existing wrapper: `TaborSupportOpposeBar`, `AmendmentBForAgainstBar`, `BallotProposalPublishedResultPanel`).
+- Do **not** invent white cards, bordered tally tiles, or a third layout for the same job.
+- Columns stay equal width. This is not a proportional vote-share chart unless product explicitly asks for a new chart type.
+- Archive Notice: published Yes/No embeds in the same card as "What voters were asked" (divider), never a second outer box.
+- Protocol and exceptions: `docs/ui-for-against-contrast-bars.md`. Locked row: `docs/locked-decisions.md` (2026-11-25).

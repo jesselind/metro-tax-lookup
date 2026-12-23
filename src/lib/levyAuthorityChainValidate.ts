@@ -61,6 +61,8 @@ const EXTRA_FLOW_BRIEF_TERM_IDS = [
   "term-debt-free-schools-mill-levy",
   "term-de-brucing",
   "term-tabor",
+  "term-gallagher-amendment",
+  "term-sigma",
   "term-eligible-electors",
   "term-aggregate-debt",
   "term-om-deficit",
@@ -80,6 +82,7 @@ const FAMILIES = new Set<LevyAuthorityChainFamily>([
   "conservation",
   "law_enforcement",
   "water_quality",
+  "park_recreation",
 ]);
 const MEASURE_KINDS = new Set([
   "override",
@@ -350,7 +353,7 @@ export function validateLevyAuthorityChainData(data: unknown): void {
     byEntryId.set(id, true);
 
     if (!FAMILIES.has(record.family as LevyAuthorityChainFamily)) {
-      fail(`[${id}] family must be school, county, metro, fire, library, city, municipal_gid, regional_transportation, local_levy, urban_drainage, conservation, law_enforcement, or water_quality`);
+      fail(`[${id}] family must be school, county, metro, fire, library, city, municipal_gid, regional_transportation, local_levy, urban_drainage, conservation, law_enforcement, water_quality, or park_recreation`);
     }
     const family = record.family as LevyAuthorityChainFamily;
     const familyPack = getAuthorityChainFamilyPack(family);
@@ -476,10 +479,11 @@ export function validateLevyAuthorityChainData(data: unknown): void {
         family !== "urban_drainage" &&
         family !== "conservation" &&
         family !== "law_enforcement" &&
-        family !== "water_quality"
+        family !== "water_quality" &&
+        family !== "park_recreation"
       ) {
         fail(
-          `[${id}] authority.governmentBillName only applies to county, metro, fire, library, city, municipal_gid, regional_transportation, local_levy, urban_drainage, conservation, law_enforcement, or water_quality family entries`,
+          `[${id}] authority.governmentBillName only applies to county, metro, fire, library, city, municipal_gid, regional_transportation, local_levy, urban_drainage, conservation, law_enforcement, water_quality, or park_recreation family entries`,
         );
       }
     }
@@ -1146,7 +1150,8 @@ export function validateLevyAuthorityChainData(data: unknown): void {
           family === "urban_drainage" ||
           family === "conservation" ||
           family === "law_enforcement" ||
-          family === "water_quality") &&
+          family === "water_quality" ||
+          family === "park_recreation") &&
         !isNonEmptyString(measure.titlePlain)
       ) {
         fail(
@@ -1175,7 +1180,8 @@ export function validateLevyAuthorityChainData(data: unknown): void {
           !(family === "urban_drainage" && measure.kind === "bond") &&
           !(family === "conservation" && measure.kind === "bond") &&
           !(family === "law_enforcement" && measure.kind === "bond") &&
-          !(family === "water_quality" && measure.kind === "bond")
+          !(family === "water_quality" && measure.kind === "bond") &&
+          !(family === "park_recreation" && measure.kind === "bond")
         ) {
           fail(
             `[${id}] measure ${measure.stepId} titlePlain is not valid for this family and kind`,
@@ -1424,6 +1430,13 @@ export function validateLevyAuthorityChainData(data: unknown): void {
       fail(
         `[${id}] termBriefExamples.${DEBT_FREE_SCHOOLS_MILL_LEVY_TERM_ID} is set but that term is unused on the entry`,
       );
+    }
+
+    if (record.howPeopleVotedStepBody !== undefined) {
+      if (!isNonEmptyString(record.howPeopleVotedStepBody)) {
+        fail(`[${id}] howPeopleVotedStepBody must be a non-empty string when set`);
+      }
+      assertNoEmDash(record.howPeopleVotedStepBody, `[${id}] howPeopleVotedStepBody`);
     }
 
     if (!Array.isArray(record.openGapIds)) {

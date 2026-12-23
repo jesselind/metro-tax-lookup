@@ -30,7 +30,10 @@ import {
   HOME_LANDING_NAVBAR_HEIGHT_VAR,
   type HomeLandingJump,
 } from "@/lib/homeLandingJumps";
-import { RADIUS_CONTROL_CLASS } from "@/lib/toolFlowStyles";
+import {
+  HOME_LANDING_JUMP_EMPHASIZED_CLASS,
+  RADIUS_CONTROL_CLASS,
+} from "@/lib/toolFlowStyles";
 
 /** Same readable size as locked-report Jump items; white on slate-700 for contrast. */
 const JUMP_LINK_CLASS =
@@ -148,21 +151,22 @@ export function HomeLandingNav({ jumps, navbarRef }: Props) {
           : "flex flex-col gap-1 p-2"
       }
     >
-      {jumps.map((jump) => (
-        <li key={jump.id}>
-          <button
-            type="button"
-            className={
-              layout === "inline"
-                ? JUMP_LINK_CLASS
-                : `${JUMP_LINK_CLASS} w-full`
-            }
-            onClick={() => onJump(jump.focusId)}
-          >
-            {jump.label}
-          </button>
-        </li>
-      ))}
+      {jumps.map((jump) => {
+        const baseClass = jump.emphasized
+          ? HOME_LANDING_JUMP_EMPHASIZED_CLASS
+          : JUMP_LINK_CLASS;
+        return (
+          <li key={jump.id}>
+            <button
+              type="button"
+              className={layout === "inline" ? baseClass : `${baseClass} w-full`}
+              onClick={() => onJump(jump.focusId)}
+            >
+              {jump.label}
+            </button>
+          </li>
+        );
+      })}
     </ul>
   );
 

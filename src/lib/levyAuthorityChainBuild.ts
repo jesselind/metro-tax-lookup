@@ -35,6 +35,7 @@ import {
   CONSERVATION_GOVERNMENT_BILL_NAME_DEFAULT,
   LAW_ENFORCEMENT_GOVERNMENT_BILL_NAME_DEFAULT,
   WATER_QUALITY_GOVERNMENT_BILL_NAME_DEFAULT,
+  PARK_RECREATION_GOVERNMENT_BILL_NAME_DEFAULT,
   FACT_LABEL_COUNTY_LIST_NAME,
   FACT_VALUE_COUNTY_ELECTION_NOTICE,
   FACT_VALUE_COUNTY_SAMPLE_BALLOT,
@@ -288,6 +289,11 @@ export type LevyAuthorityChainEntryRecord = {
   termBriefExamples?: Partial<DebtFreeSchoolsMillLevyTermBriefExamples>;
   /** Optional per-county overlays when `match.registryId` serves multiple counties. */
   countyOverlays?: Record<string, LevyAuthorityChainCountyOverlay>;
+  /**
+   * Overrides the family-pack body on the trailing How people voted step when
+   * this entry uses Arapahoe canvass only for a multi-county district.
+   */
+  howPeopleVotedStepBody?: string;
 };
 
 export type BuildLevyAuthorityChainEntryOptions = {
@@ -396,6 +402,9 @@ function governmentBillNameForRecord(
   }
   if (record.family === "water_quality") {
     return WATER_QUALITY_GOVERNMENT_BILL_NAME_DEFAULT;
+  }
+  if (record.family === "park_recreation") {
+    return PARK_RECREATION_GOVERNMENT_BILL_NAME_DEFAULT;
   }
   return "";
 }
@@ -606,7 +615,7 @@ function buildWhoSetsStep(
 /**
  * AUTH-derived "What changed?": Change from last year and optional Most notable
  * increase from the AUTH series (same numbers as the mills history chart).
- * Used by metro, fire, library, and city (`usesAuthDerivedMills`).
+ * Used by families where `usesAuthDerivedMills` is true.
  */
 function authMillsCodeForRecord(
   record: LevyAuthorityChainEntryRecord,
@@ -1024,7 +1033,7 @@ function buildApprovalStep(
       ? "official-authorization-record"
       : "county-reported-results",
     title: pack.approvalStepTitle,
-    body: pack.approvalStepBody,
+    body: record.howPeopleVotedStepBody?.trim() || pack.approvalStepBody,
     facts,
   };
 }

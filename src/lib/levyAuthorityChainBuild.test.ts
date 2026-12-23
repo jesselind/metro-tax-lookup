@@ -1015,6 +1015,163 @@ describe("levyAuthorityChainBuild", () => {
     ]);
   });
 
+  it("builds South Suburban Park and Recreation District from AUTH-derived mills and Ballot Issue 7A votes", () => {
+    const record = LEVY_AUTHORITY_CHAIN_ENTRY_RECORDS.find(
+      (candidate) =>
+        candidate.id === "south-suburban-park-recreation-authority-chain",
+    )!;
+    const arapahoeEntry = buildLevyAuthorityChainEntry(record, {
+      residentCountyId: "arapahoe",
+    });
+    const douglasEntry = buildLevyAuthorityChainEntry(record, {
+      residentCountyId: "douglas",
+    });
+    const millExtension = arapahoeEntry.steps.find(
+      (step) => step.id === "ballot-4b-operations-mill",
+    );
+    const bond = arapahoeEntry.steps.find((step) => step.id === "ballot-4c-bond");
+    const gallagher = arapahoeEntry.steps.find(
+      (step) => step.id === "ballot-7a-operations-mill",
+    );
+    const votes = arapahoeEntry.steps.find(
+      (step) => step.id === "county-reported-results",
+    );
+    const mills = arapahoeEntry.steps.find((step) => step.id === "certified-mills");
+    const budget = arapahoeEntry.steps.find(
+      (step) => step.id === "budget-attribution",
+    );
+
+    expect(record.family).toBe("park_recreation");
+    expect(arapahoeEntry.summary).toContain("voters approved Ballot Issue 7A");
+    expect(arapahoeEntry.summary).toContain(
+      "Adjust the mill levy to offset Gallagher Amendment assessment-rate cuts",
+    );
+    expect(arapahoeEntry.summary).toContain(
+      "Ballot Issue 4B and Ballot Issue 4C",
+    );
+    expect(arapahoeEntry.summary).toContain("November 2017");
+    expect(arapahoeEntry.summary).not.toContain("eligible electors");
+    expect(millExtension?.title).toBe(
+      "Ballot Issue 4B: Extend the 1 mill and 2 mill levies in all future years",
+    );
+    expect(bond?.title).toBe(
+      "Ballot Issue 4C: Increase debt by $46.86 million for parks and recreation amenities",
+    );
+    expect(gallagher?.title).toBe(
+      "Ballot Issue 7A: Adjust the mill levy to offset Gallagher assessment-rate cuts",
+    );
+    expect(gallagher?.bodyTermId).toBe("term-gallagher-amendment");
+    expect(gallagher?.body).toContain(
+      "According to official certified election results, voters also approved",
+    );
+    expect(gallagher?.body).toContain("Gallagher Amendment");
+    expect(gallagher?.body).toContain("annual audits of district expenditures");
+    expect(gallagher?.body).not.toContain("TABOR");
+    expect(
+      gallagher?.facts.some(
+        (fact) => fact.label === "Douglas County certified totals (Ballot Issue 7A)",
+      ),
+    ).toBe(false);
+    expect(
+      gallagher?.facts.some((fact) => fact.label === "2026 budget mill split"),
+    ).toBe(false);
+    expect(
+      gallagher?.facts.some(
+        (fact) => fact.label === "Arapahoe County certified totals (Amendment B)",
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some((fact) => fact.value.includes("187,427")),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some(
+        (fact) => fact.label === "2020 public cast vote record (Ed Solomon)",
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some(
+        (fact) =>
+          fact.label === "2020 public cast vote record (Walter C. Daugherity)",
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some((fact) =>
+        fact.value.includes("artificially synthesized"),
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some((fact) => fact.value.includes("354,242")),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some((fact) =>
+        fact.value.includes("statistically impossible"),
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some((fact) =>
+        fact.value.includes("There was no tampering, no fraud, and no conspiracy."),
+      ),
+    ).toBe(true);
+    expect(
+      gallagher?.facts.some(
+        (fact) =>
+          fact.label === "2020 public cast vote record (Arapahoe County Clerk)",
+      ),
+    ).toBe(true);
+    expect(
+      bond?.facts.some((fact) => fact.value.includes("40,285,000")),
+    ).toBe(true);
+    expect(votes?.title).toBe("How people voted");
+    expect(votes?.body).toBe("Arapahoe County certified totals:");
+    expect(votes?.facts.some((fact) => fact.value.includes("26,051"))).toBe(
+      true,
+    );
+    expect(votes?.facts.some((fact) => fact.value.includes("22,935"))).toBe(
+      true,
+    );
+    expect(votes?.facts.some((fact) => fact.value.includes("22,895"))).toBe(
+      true,
+    );
+    expect(mills?.body).toContain("Gallagher Amendment");
+    expect(mills?.body).toContain("Amendment B");
+    expect(mills?.body).toContain("2017 vote");
+    expect(mills?.facts.map((fact) => fact.label)).toEqual([
+      "Change from last year",
+    ]);
+    expect(mills?.facts[0]?.value).toContain("8.286");
+    expect(mills?.facts[0]?.value).toContain("8.800");
+    expect(budget?.body).toContain("122,353,724");
+    expect(budget?.body).toContain("0.699 general-obligation debt");
+    expect(
+      arapahoeEntry.openGaps.some((g) => g.id === "no-fund-level-mill-split"),
+    ).toBe(true);
+    expect(
+      arapahoeEntry.openGaps.some(
+        (g) => g.id === "multi-county-arapahoe-votes-only",
+      ),
+    ).toBe(true);
+    expect(
+      douglasEntry.openGaps.some((g) => g.id === "multi-county-arapahoe-votes-only"),
+    ).toBe(true);
+    expect(
+      douglasEntry.openGaps.some((g) => g.id === "no-fund-level-mill-split"),
+    ).toBe(true);
+    expect(
+      arapahoeEntry.openGaps.some(
+        (g) => g.id === "gallagher-repealed-later-assessment-rate-laws",
+      ),
+    ).toBe(true);
+    expect(arapahoeEntry.steps.map((step) => step.id)).toEqual([
+      "who-sets",
+      "certified-mills",
+      "ballot-4b-operations-mill",
+      "ballot-4c-bond",
+      "ballot-7a-operations-mill",
+      "county-reported-results",
+      "budget-attribution",
+    ]);
+  });
+
   it("builds Cherry Creek Basin Water Quality Authority from AUTH-derived mills and water_quality_levy_limit", () => {
     const record = LEVY_AUTHORITY_CHAIN_ENTRY_RECORDS.find(
       (candidate) =>

@@ -3,6 +3,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // See LICENSE for full terms or https://www.gnu.org/licenses/agpl-3.0.html
 
+import {
+  HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL,
+  HOME_BALLOT_PROPOSAL_LIVE_NAV_LABEL,
+} from "@/content/ballotProposalNoticeCopy";
 import { HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID } from "@/lib/ballotProposalNotice";
 
 /**
@@ -44,6 +48,11 @@ export type HomeLandingJump = {
   label: string;
   /** Element id to focus / scroll to. */
   focusId: string;
+  /**
+   * Solid button chrome in the sticky title bar (archive ballot jump).
+   * Other jumps stay quiet text links.
+   */
+  emphasized?: boolean;
 };
 
 /** Distinct from locked-report Jump TOC (`aria-label="On this page"`). */
@@ -59,6 +68,8 @@ export const HOME_LANDING_MENU_BUTTON_CLOSE_ARIA_LABEL =
 
 export type HomeLandingJumpFlags = {
   showBallotNotice: boolean;
+  /** Live Notice period keeps the pre-election label and quiet link chrome. */
+  ballotNoticeLive?: boolean;
   showAuthorityChains: boolean;
 };
 
@@ -82,11 +93,20 @@ export function buildHomeLandingJumps(
     },
   ];
   if (flags.showBallotNotice) {
-    jumps.push({
-      id: "ballot-notice",
-      label: "November 3 ballot",
-      focusId: HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID,
-    });
+    jumps.push(
+      flags.ballotNoticeLive
+        ? {
+            id: "ballot-notice",
+            label: HOME_BALLOT_PROPOSAL_LIVE_NAV_LABEL,
+            focusId: HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID,
+          }
+        : {
+            id: "ballot-notice",
+            label: HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL,
+            focusId: HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID,
+            emphasized: true,
+          },
+    );
   }
   if (flags.showAuthorityChains) {
     jumps.push({

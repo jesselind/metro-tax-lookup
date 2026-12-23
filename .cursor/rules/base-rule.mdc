@@ -14,7 +14,7 @@ Public static-data tool for Arapahoe-focused property tax and metro-district con
 
 **Semver (once per branch):** Bump `package.json` version **at most once** on a given branch, in the commit that introduces the release. Add or extend the matching `src/content/changelog.ts` entry for that same version; do **not** bump again for follow-up commits on the same branch (fold close-out notes into the existing entry). Changelog voice and date: `.cursor/rules/changelog.mdc`. Owner runs git.
 
-**Also:** `.cursor/rules/jsx-whitespace.mdc` (TSX/JSX), `.cursor/rules/playwright-macos-sandbox.mdc` (e2e host/browsers), `.cursor/rules/playwright-real-user-behavior.mdc` (e2e must act like a resident: see/do only; no px / DevTools geometry gates), `.cursor/rules/literal-technical-terms.mdc` (no coined nicknames or metaphors for technical objects), `.cursor/rules/property-tax-estimate-honesty.mdc` (face Property tax mode, tax year provenance, dual-base levy dollars), `.cursor/rules/changelog.mdc` (high-level `/changelog` entries).
+**Also:** `.cursor/rules/jsx-whitespace.mdc` (TSX/JSX), `.cursor/rules/playwright-macos-sandbox.mdc` (e2e host/browsers), `.cursor/rules/playwright-real-user-behavior.mdc` (e2e must act like a resident: see/do only; no px / DevTools geometry gates), `.cursor/rules/literal-technical-terms.mdc` (no coined nicknames or metaphors for technical objects), `.cursor/rules/property-tax-estimate-honesty.mdc` (face Property tax mode, tax year provenance, dual-base levy dollars), `.cursor/rules/ui-for-against-contrast-bars.mdc` (For/Against Yes/No chrome: `ForAgainstContrastBar`, not a new layout), `.cursor/rules/changelog.mdc` (high-level `/changelog` entries).
 
 ### Resident-facing copy
 
@@ -39,7 +39,7 @@ Phrases: "Do final checks" / "Run final checks". Touched or named scope only. No
    - Any `.tsx`/`.jsx` changed: `npm run lint` (includes `local/jsx-inline-prose-spacing`)
    - Test or logic in scope: `npm run test:unit` (or a targeted `vitest run` path)
    - JSON/templates, Next config, or app code that ships in the Next bundle: `npm run build` (same TypeScript + bundle gate as production deploy and CI e2e)
-   - UI contract changed: local e2e per `.cursor/rules/playwright-macos-sandbox.mdc` (chromium + webkit on macOS 27; Firefox deferred to CI until that host issue is fixed) — fresh `npm run typecheck`, `npm run build`, then `CI=1` Playwright with `PLAYWRIGHT_BROWSERS_PATH` (`next start`, not `next dev`). Match current UI.
+   - UI contract changed: local e2e per `.cursor/rules/playwright-macos-sandbox.mdc` — fresh `npm run typecheck`, `npm run build`, then `CI=1` Playwright with `PLAYWRIGHT_BROWSERS_PATH` (Chromium, Firefox, WebKit; `next start`, not `next dev`). Match current UI.
 5. Triage: `docs/_working/` urgency backlog (`00-backlog.md`; lower number = higher urgency; delete when done). Lasting product/UX calls: tracked `docs/locked-decisions.md` (not a whitelist).
 6. Report per **Review responses**.
 

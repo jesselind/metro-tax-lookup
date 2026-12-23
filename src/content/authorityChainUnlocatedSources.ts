@@ -211,6 +211,24 @@ export const AUTHORITY_CHAIN_UNLOCATED_SOURCES: readonly AuthorityChainUnlocated
       authorNote:
         "law_enforcement family cites C.R.S. § 30-11-406 for the seven-mill ceiling and the 2025 adopted budget for the 4.982 / 1993 restatement. 1998 Official Results 5A totals are linked; do not treat 5A as the TABOR revenue change unless a source names both. Do not invent a 1993 Ballot Issue letter. openGap law-enforcement-ballot-records-unlocated.",
     },
+    {
+      id: "south-suburban-4650-2019-jefferson-7a-canvass",
+      status: "open",
+      notedAsOf: "2026-10",
+      authorityLabel: "South Suburban Park and Recreation District",
+      authCode: "4650",
+      measureLabel: "Ballot Issue 7A (November 2019)",
+      sought:
+        "Jefferson County certified yes/no totals for South Suburban Park and Recreation District Ballot Issue 7A.",
+      lookedWhere:
+        "Jefferson County Voter Turnout and Election Results page, including the 2019 Coordinated Election Results listing. A stable public PDF or CSV with the 7A tally was not captured from that page.",
+      nextBest: {
+        text: "Jefferson County voter turnout and election results",
+        url: "https://www.jeffco.us/578/Voter-Turnout-Election-Results",
+      },
+      authorNote:
+        "How people voted uses resident-county certified totals when wired (Arapahoe on the Arapahoe AUTH path). Do not show another county's 7A slice alone on that path when Arapahoe totals are already on the step and summary. Do not publish a district-wide total without Jefferson (and Adams where applicable). Base openGap multi-county-arapahoe-votes-only until full multi-county tallies ship.",
+    },
   ];
 
 /** Open blockers shown on `/sources`. */
