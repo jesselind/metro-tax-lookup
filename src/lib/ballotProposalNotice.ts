@@ -7,15 +7,18 @@
  * Ballot-proposal Notice lookup (TABOR Notice of Election).
  *
  * Product flags (flip in the county file, not here):
- * - `CountyFeatures.ballotProposalNotice` — show badge + detail section
+ * - `CountyFeatures.ballotProposalNotice`: live urgency chrome (badge, home /
+ *   locked jumps, home measure list)
+ * - `CountyFeatures.ballotProposalNoticeArchive`: past-tense home list and
+ *   levy-detail panel (what voters were asked; published Yes/No; no win/loss claim)
  * - `CountyFeatures.millRateChangedBadge` — amber Changed on levy tiles
  *
- * Arapahoe Nov 2026: ballot on, Changed off. After the election, set
- * `ballotProposalNotice` false (and optionally restore `millRateChangedBadge`).
- * Docs: `docs/county-config.md`.
+ * Arapahoe after Nov 2026: urgency off, archive on, Changed on. Docs:
+ * `docs/county-config.md`.
  */
 
 import rawArapahoe from "../../public/data/arapahoe-ballot-proposal-notice.json";
+import { HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_LABEL } from "@/content/ballotProposalNoticeCopy";
 import {
   annualTaxDollarsFromAssessedMills,
   parcelAssessedForDollarEstimate,
@@ -28,6 +31,10 @@ export const BALLOT_PROPOSAL_NOTICE_BADGE_LABEL = "On the ballot";
 /** Unlocked home: scroll target for the county TABOR Notice authority list. */
 export const HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID =
   "home-ballot-proposal-notice";
+
+/** Unlocked-home jump button under the address search form. */
+export const HOME_BALLOT_PROPOSAL_NOTICE_JUMP_ID =
+  "home-ballot-proposal-notice-jump";
 
 /** Programmatic focus target at the top of {@link HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID}. */
 export const HOME_BALLOT_PROPOSAL_NOTICE_HEADING_ID =
@@ -70,6 +77,24 @@ export type BallotProposalMeasureKind =
 /** Red chrome when the Notice asks for more tax, debt, or a revenue-limit waiver. */
 export type BallotProposalMeasureTone = "increase" | "effective_increase";
 
+/**
+ * Arapahoe published Yes/No for a Notice measure (Clarity / county summary).
+ * Not labeled certified until an Official Summary Report is wired.
+ * `asOfLabel`, `precinctsReportingLabel`, and `reportingComplete` record
+ * provenance for curators; the published-result face does not show them.
+ */
+export type BallotProposalPublishedResult = {
+  asOfLabel: string;
+  yesVotes: number;
+  noVotes: number;
+  yesPercent: number;
+  noPercent: number;
+  precinctsReportingLabel: string;
+  reportingComplete: boolean;
+  scopeNote?: string;
+  source: BallotProposalNoticeLink;
+};
+
 export type BallotProposalMeasureRecord = {
   ballotIssue: string;
   titlePlain: string;
@@ -79,6 +104,7 @@ export type BallotProposalMeasureRecord = {
   noticePage: number;
   summary: string;
   fiscalFacts: BallotProposalFiscalFact[];
+  publishedResult?: BallotProposalPublishedResult;
 };
 
 export type BallotProposalNoticeEntryRecord = {
@@ -102,6 +128,9 @@ export type BallotProposalBuiltMeasure = BallotProposalMeasureRecord & {
   noticeSource: BallotProposalNoticeLink;
 };
 
+/** Live Notice period vs past-tense levy-detail archive (no urgency chrome). */
+export type BallotProposalNoticePresentation = "urgent" | "archive";
+
 export type BallotProposalNoticeEntry = {
   id: string;
   match: BallotProposalNoticeEntryRecord["match"];
@@ -109,6 +138,8 @@ export type BallotProposalNoticeEntry = {
   electionLabel: string;
   electionDate: string;
   noticeTitle: string;
+  /** Live urgency vs past-tense archive closed-face / panel chrome. */
+  presentation: BallotProposalNoticePresentation;
   /** Always-visible eyebrow above the election heading (e.g. Proposed tax increase). */
   eyebrow: string;
   heading: string;
@@ -118,6 +149,18 @@ export type BallotProposalNoticeEntry = {
   usesIncreaseTone: boolean;
   measures: BallotProposalBuiltMeasure[];
 };
+
+function countyBallotProposalPresentation(
+  countyId: string | undefined,
+): BallotProposalNoticePresentation | null {
+  const id = countyId?.trim();
+  if (!id) return null;
+  const config = countyConfigById(id);
+  if (!config) return null;
+  if (config.features.ballotProposalNotice) return "urgent";
+  if (config.features.ballotProposalNoticeArchive) return "archive";
+  return null;
+}
 
 const FILES_BY_COUNTY: Record<string, BallotProposalNoticeFile> = {
   arapahoe: rawArapahoe as BallotProposalNoticeFile,
@@ -241,11 +284,15 @@ export function ballotProposalParcelAnnualImpactDollars(options: {
  */
 export function ballotProposalClosedSummaryForMeasures(
   measures: readonly BallotProposalBuiltMeasure[],
+  presentation: BallotProposalNoticePresentation = "urgent",
 ): string {
+  const archive = presentation === "archive";
   if (measures.length === 1) {
     const measure = measures[0]!;
     if (isRevenueLimitWaiver(measure)) {
-      return `${measure.ballotIssueLabel} would waive the 5.25% property tax revenue limit for all future years.`;
+      return archive
+        ? `${measure.ballotIssueLabel} asked voters to waive the 5.25% property tax revenue limit for all future years.`
+        : `${measure.ballotIssueLabel} would waive the 5.25% property tax revenue limit for all future years.`;
     }
     const taxAsk = firstYearTaxAsk(measure);
     const bondAsk = bondPrincipalAsk(measure);
@@ -253,11 +300,12 @@ export function ballotProposalClosedSummaryForMeasures(
     const millNote = millsAsk
       ? ` Expected additional mills in the election notice: ${millsAsk}.`
       : "";
+    const askVerb = archive ? "asked for" : "asks for";
     if (taxAsk && bondAsk) {
-      return `${measure.ballotIssueLabel} asks for ${taxAsk} more in the first full fiscal year and up to ${bondAsk} in new debt.${millNote}`;
+      return `${measure.ballotIssueLabel} ${askVerb} ${taxAsk} more in the first full fiscal year and up to ${bondAsk} in new debt.${millNote}`;
     }
     if (taxAsk) {
-      return `${measure.ballotIssueLabel} asks for ${taxAsk} more in the first full fiscal year.${millNote}`;
+      return `${measure.ballotIssueLabel} ${askVerb} ${taxAsk} more in the first full fiscal year.${millNote}`;
     }
     return `${measure.ballotIssueLabel}: ${measure.titlePlain}.`;
   }
@@ -283,10 +331,13 @@ export function ballotProposalClosedSummaryForMeasures(
   let body =
     parts.length > 0
       ? `${issueList} include ${parts.join(" and ")}.`
-      : `${issueList} are on this ballot.`;
+      : archive
+        ? `${issueList} were on this ballot.`
+        : `${issueList} are on this ballot.`;
   if (hasWaiver) {
-    body +=
-      " At least one measure would also waive a property tax revenue limit.";
+    body += archive
+      ? " At least one measure also asked to waive a property tax revenue limit."
+      : " At least one measure would also waive a property tax revenue limit.";
   }
   return body;
 }
@@ -294,6 +345,7 @@ export function ballotProposalClosedSummaryForMeasures(
 function buildEntry(
   file: BallotProposalNoticeFile,
   record: BallotProposalNoticeEntryRecord,
+  presentation: BallotProposalNoticePresentation,
 ): BallotProposalNoticeEntry {
   const measures: BallotProposalBuiltMeasure[] = record.measures.map((m) => ({
     ...m,
@@ -306,6 +358,7 @@ function buildEntry(
   const usesIncreaseTone = measures.some(
     (m) => m.tone === "increase" || m.tone === "effective_increase",
   );
+  const archive = presentation === "archive";
   return {
     id: record.id,
     match: record.match,
@@ -313,17 +366,23 @@ function buildEntry(
     electionLabel: file.electionLabel,
     electionDate: file.electionDate,
     noticeTitle: file.notice.title,
-    eyebrow: ballotProposalEyebrowForMeasures(measures),
-    heading: `On the ${file.electionLabel} ballot`,
-    summary: ballotProposalClosedSummaryForMeasures(measures),
+    presentation,
+    eyebrow: archive
+      ? "What voters were asked"
+      : ballotProposalEyebrowForMeasures(measures),
+    heading: archive
+      ? file.electionLabel
+      : `On the ${file.electionLabel} ballot`,
+    summary: ballotProposalClosedSummaryForMeasures(measures, presentation),
     usesIncreaseTone,
     measures,
   };
 }
 
 /**
- * When `features.ballotProposalNotice` is on for `countyId`, return the curated
- * Notice entry for this stack AUTH (if any).
+ * When urgency or archive Notice is on for `countyId`, return the curated
+ * Notice entry for this stack AUTH (if any). Urgency chrome (badge / jumps)
+ * still checks `features.ballotProposalNotice` at the call site.
  */
 export function findBallotProposalNoticeEntry(options: {
   countyId: string | undefined;
@@ -332,8 +391,10 @@ export function findBallotProposalNoticeEntry(options: {
 }): BallotProposalNoticeEntry | null {
   const countyId = options.countyId?.trim();
   if (!countyId) return null;
+  const presentation = countyBallotProposalPresentation(countyId);
+  if (!presentation) return null;
   const config = countyConfigById(countyId);
-  if (!config?.features.ballotProposalNotice) return null;
+  if (!config) return null;
   const file = FILES_BY_COUNTY[config.id];
   if (!file) return null;
 
@@ -346,24 +407,26 @@ export function findBallotProposalNoticeEntry(options: {
     },
   );
   if (!record) return null;
-  return buildEntry(file, record);
+  return buildEntry(file, record, presentation);
 }
 
 /**
- * All curated Notice entries for a county (full measure set). Empty when the
- * feature flag is off or no Notice JSON is shipped for that county.
- * Levy-tile lookup uses {@link findBallotProposalNoticeEntry} (same full set).
+ * All curated Notice entries for a county (full measure set). Empty when both
+ * urgency and archive flags are off, or no Notice JSON is shipped.
+ * Home list uses {@link ballotProposalNoticeHomeEntriesForCounty}.
  */
 export function ballotProposalNoticeEntriesForCounty(
   countyId: string | undefined,
 ): BallotProposalNoticeEntry[] {
   const id = countyId?.trim();
   if (!id) return [];
+  const presentation = countyBallotProposalPresentation(id);
+  if (!presentation) return [];
   const config = countyConfigById(id);
-  if (!config?.features.ballotProposalNotice) return [];
+  if (!config) return [];
   const file = FILES_BY_COUNTY[config.id];
   if (!file) return [];
-  return file.entries.map((record) => buildEntry(file, record));
+  return file.entries.map((record) => buildEntry(file, record, presentation));
 }
 
 /**
@@ -392,23 +455,32 @@ function entryWithFilteredMeasures(
   const usesIncreaseTone = measures.some(
     (m) => m.tone === "increase" || m.tone === "effective_increase",
   );
+  const archive = entry.presentation === "archive";
   return {
     ...entry,
     measures,
-    eyebrow: ballotProposalEyebrowForMeasures(measures),
-    summary: ballotProposalClosedSummaryForMeasures(measures),
+    eyebrow: archive
+      ? "What voters were asked"
+      : ballotProposalEyebrowForMeasures(measures),
+    summary: ballotProposalClosedSummaryForMeasures(
+      measures,
+      entry.presentation,
+    ),
     usesIncreaseTone,
   };
 }
 
 /**
- * Home list: property-tax-related measures only (defense in depth if a
- * non-property kind is ever reintroduced to the JSON).
+ * Home list: urgency or archive + property-tax-related measures (defense in
+ * depth if a non-property kind is ever reintroduced to the JSON).
  */
 export function ballotProposalNoticeHomeEntriesForCounty(
   countyId: string | undefined,
 ): BallotProposalNoticeEntry[] {
-  return ballotProposalNoticeEntriesForCounty(countyId)
+  const id = countyId?.trim();
+  if (!id) return [];
+  if (!countyBallotProposalPresentation(id)) return [];
+  return ballotProposalNoticeEntriesForCounty(id)
     .map((entry) =>
       entryWithFilteredMeasures(
         entry,
@@ -418,15 +490,22 @@ export function ballotProposalNoticeHomeEntriesForCounty(
     .filter((entry): entry is BallotProposalNoticeEntry => entry != null);
 }
 
-/** Closed-face strings for the home county Notice list (same eyebrow + heading recipe as levy panels). */
+/** Closed-face strings for the home county Notice list. */
 export function ballotProposalCountyHomeClosedFace(
   entries: readonly BallotProposalNoticeEntry[],
 ): { eyebrow: string; heading: string } | null {
   if (entries.length === 0) return null;
+  const first = entries[0]!;
+  if (first.presentation === "archive") {
+    return {
+      eyebrow: HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_LABEL,
+      heading: first.electionLabel,
+    };
+  }
   const measures = entries.flatMap((entry) => entry.measures);
   return {
     eyebrow: ballotProposalEyebrowForMeasures(measures),
-    heading: entries[0]!.heading,
+    heading: first.heading,
   };
 }
 
@@ -437,7 +516,17 @@ export function ballotProposalNoticeBadgeAriaLabel(
   return `Proposed tax-related change on the ballot (${issues})`;
 }
 
-/** True when any committed stack line matches a Notice AUTH (flag-gated). */
+/** True when the unlocked home should mount the Notice list (urgency or archive). */
+export function countyShowsBallotProposalHomeList(
+  countyId: string | undefined,
+): boolean {
+  return countyBallotProposalPresentation(countyId) != null;
+}
+
+/**
+ * True when urgency chrome is on and any committed stack line matches a Notice
+ * AUTH (locked-report jump). Archive-only counties return false.
+ */
 export function parcelStackHasBallotProposalNotice(
   lines: ReadonlyArray<{
     authority: string;
@@ -445,10 +534,14 @@ export function parcelStackHasBallotProposalNotice(
   }>,
   countyId: string | undefined,
 ): boolean {
+  const id = countyId?.trim();
+  if (!id) return false;
+  const config = countyConfigById(id);
+  if (!config?.features.ballotProposalNotice) return false;
   return lines.some(
     (line) =>
       findBallotProposalNoticeEntry({
-        countyId,
+        countyId: id,
         levyLineCode: line.levyLineCode,
         authorityLabel: line.authority,
       }) != null,

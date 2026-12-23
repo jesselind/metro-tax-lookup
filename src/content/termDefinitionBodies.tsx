@@ -12,11 +12,17 @@
 import type { FC } from "react";
 import type { LevyModalTermId } from "@/lib/levyModalTermIds";
 import {
+  ARAPAHOE_2020_CVR_CLERK_STATEMENT_URL,
+  ARAPAHOE_2020_CVR_COUNTY_STATEMENT_URL,
+  COLORADO_2020_BLUE_BOOK_AMENDMENT_B_ANALYSIS_URL,
   COLORADO_DLG_55_PROPERTY_TAX_REVENUE_LIMIT_URL,
+  DAUGHERITY_ARAPAHOE_2020_CVR_REPORT_URL,
+  SOLOMON_NEVADA_COURT_EXHIBITS_URL,
   COLORADO_DOR_TABOR_URL,
   COLORADO_DPT_ASSESSED_VALUE_SECTION_URL,
   COLORADO_LEG_HB24B_1001_URL,
   COLORADO_LEG_TABOR_URL,
+  COLORADO_SOS_2020_AMENDMENT_B_RESULTS_URL,
 } from "@/lib/arapahoeCountyUrls";
 import type { PropertyTaxEstimateMode } from "@/lib/propertyTaxEstimate";
 import {
@@ -29,8 +35,14 @@ import {
 } from "@/content/debtFreeSchoolsMillLevy";
 import { millLevyAssessedExampleText } from "@/content/millLevySummaryCopy";
 import { LEVY_AUTHORITY_CHAIN_ENTRY_RECORDS } from "@/lib/levyAuthorityChain";
+import { AmendmentBForAgainstBar } from "@/components/AmendmentBForAgainstBar";
+import {
+  Arapahoe2020CvrClerkAccount,
+  Arapahoe2020CvrResearchersAccount,
+} from "@/components/Arapahoe2020CvrDisputeBothSides";
 import { BondTaxDollarBars } from "@/components/BondTaxDollarBars";
 import { TaborSupportOpposeBar } from "@/components/TaborSupportOpposeBar";
+import { GlossaryTermPopover } from "@/components/GlossaryTermPopover";
 
 const BRIEF_P =
   "text-base leading-relaxed text-slate-800 sm:text-lg";
@@ -699,6 +711,229 @@ export function TermPropertyTaxRevenueLimitBriefBody() {
         </a>.
       </p>
     </div>
+  );
+}
+
+/**
+ * Gallagher Amendment (1982) and November 2020 Amendment B. Brief for
+ * authority-chain and other flows; full aside on `/glossary`. Certified
+ * totals sit next to the post-election Arapahoe 2020 CVR dispute. Do not
+ * conclude the canvass or the statistical critique. Do not conclude whether
+ * a later local mill-adjustment vote still explains this year's mill.
+ */
+/** Popover brief for the "above 11 sigma, about 1 in 10^28" claim. */
+export function TermSigmaBriefBody() {
+  return (
+    <div className="space-y-2">
+      <p className={BRIEF_P}>
+        A{" "}
+        <strong className="font-semibold text-slate-900">sigma</strong>{" "}
+        (short for standard deviation) is a unit for how far a result sits
+        from what chance alone would usually produce. &quot;Above 11 sigma&quot;{" "}
+        is Ed Solomon&apos;s way of saying he thinks that match is far beyond
+        chance.
+      </p>
+      <p className={BRIEF_P}>
+        <strong className="font-semibold text-slate-900">10^28</strong>{" "}
+        means 1 followed by 28 zeros, or{" "}
+        10,<wbr />000,<wbr />000,<wbr />000,<wbr />000,<wbr />000,<wbr />000,<wbr />000,<wbr />000,<wbr />000. Solomon is saying that if
+        chance alone decided this, you would expect to see that match only
+        about once in that many tries.
+      </p>
+    </div>
+  );
+}
+
+export function TermGallagherAmendmentBriefBody() {
+  return (
+    <div className="space-y-2">
+      <p className={BRIEF_P}>
+        The{" "}
+        <strong className="font-semibold text-slate-900">
+          Gallagher Amendment
+        </strong>
+        {" "}
+        was a 1982 Colorado Constitution rule. It kept the statewide share of
+        taxable property value from homes versus businesses and other property
+        in a fixed ratio. When home values grew faster, the residential
+        {" "}
+        <strong className="font-semibold text-slate-900">assessment rate</strong>
+        {" "}
+        (the percent of a home&apos;s value that is taxed) had to drop so that
+        home share stayed the same.
+      </p>
+      <p className={BRIEF_P}>
+        In November 2020, statewide{" "}
+        <strong className="font-semibold text-slate-900">Amendment B</strong>
+        {" "}
+        asked voters to repeal those Gallagher Amendment rules from the
+        constitution. The Secretary of State certified the measure as passed.
+      </p>
+      <AmendmentBForAgainstBar className="mt-2" />
+      <p className={BRIEF_P}>
+        Statewide certified totals are on the{" "}
+        <a
+          href={COLORADO_SOS_2020_AMENDMENT_B_RESULTS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          Colorado Secretary of State results page<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {". "}
+        After the election, people published two different accounts of Arapahoe
+        County&apos;s public 2020 cast vote record.{" "}
+        <Arapahoe2020CvrResearchersAccount /> <Arapahoe2020CvrClerkAccount />
+      </p>
+    </div>
+  );
+}
+
+export function TermGallagherAmendmentFullBody() {
+  return (
+    <>
+      <p className={FULL_P}>
+        <dfn className="font-semibold not-italic text-slate-900">
+          Gallagher Amendment
+        </dfn>
+        {" "}
+        is the common name for a 1982 Colorado Constitution rule. The official
+        2020 Blue Book said it required residential and nonresidential property
+        to make up constant portions of total statewide taxable property. As
+        home values grew faster than other property, the residential
+        {" "}
+        <strong className="font-semibold text-slate-900">assessment rate</strong>
+        {" "}
+        (the percent of a home&apos;s value that is taxed) had to fall to keep
+        that ratio.
+      </p>
+      <p className={FULL_P}>
+        In November 2020, statewide{" "}
+        <strong className="font-semibold text-slate-900">Amendment B</strong>
+        {" "}
+        asked voters to repeal those Gallagher Amendment rules from the
+        constitution. The official Blue Book said a Yes vote repeals those
+        rules, and a No vote leaves them in place. The Secretary of State
+        certified Amendment B as passed: Yes 1,740,395 (57.52%), No 1,285,136
+        (42.48%).
+      </p>
+      <AmendmentBForAgainstBar />
+      <p className={FULL_P}>
+        After the election, Arapahoe County&apos;s publicly posted 2020{" "}
+        <strong className="font-semibold text-slate-900">
+          cast vote record (CVR)
+        </strong>
+        {" "}
+        (a spreadsheet of how each ballot was recorded, without voter names)
+        became a public argument. The accounts below are what each side wrote.
+      </p>
+      <p className={FULL_P}>
+        Ed Solomon, in a 2024 analysis submitted in a Nevada lawsuit (Andy
+        Thompson v. Nevada Secretary of State), said that public file showed
+        that among ballots recorded as voting for Trump for president, the
+        share that voted No on Amendment B matched the share among ballots
+        recorded as voting for Biden, and he said that match held in every
+        block of 10,628 consecutive ballots listed in the spreadsheet. He said
+        other Colorado counties showed a large gap between those two shares on
+        the same measure. He
+        reported a simulation far beyond chance (<GlossaryTermPopover
+          termId="term-sigma"
+          textTrigger="above 11 sigma, about 1 in 10^28"
+          textTriggerId="term-gallagher-amendment-sigma"
+        />) and wrote that the 2020 Arapahoe results were &quot;artificially
+        synthesized&quot; and that this was &quot;sufficient to assert mass
+        algorithmic election fraud.&quot;
+      </p>
+      <p className={FULL_P}>
+        A May 2025 report edited by computer scientist Walter C. Daugherity
+        (Texas A&amp;M University, Senior Lecturer Emeritus) said the original
+        public file&apos;s equal shares of No votes on Amendment B between
+        ballots recorded as voting for Trump for president and ballots recorded
+        as voting for Biden were &quot;statistically impossible.&quot; The report
+        said a 2025 replacement file &quot;altered votes on 354,242&quot; of
+        354,247 ballot records, that the two files
+        &quot;cannot both be correct,&quot; that hiding a column is redaction and
+        rewriting votes is not, and that &quot;Altering votes in election
+        records is a crime.&quot;
+      </p>
+      <p className={FULL_P}>
+        Arapahoe County&apos;s Clerk said that in October 2024 a Yale University
+        professor reported errors in that public file that likely occurred
+        during redaction. The county&apos;s statement said, &quot;There was no
+        tampering, no fraud, and no conspiracy.&quot; It said a CVR is created
+        after votes are counted, audited, and certified, so it cannot change
+        certified results; that redaction is required by law to protect voter
+        anonymity; that a staff formatting error misaligned rows in the public
+        copy only, not in the official CVR used for audit and certification; and
+        that it posted a corrected public file in 2025. The county says the
+        official CVR was not altered and the certified 2020 results remain
+        &quot;accurate, intact, and certified.&quot;
+      </p>
+      <p className={FULL_P}>
+        The Blue Book also said that after a repeal, the legislature may still
+        lower assessment rates, and that raising them would need a vote of the
+        people. A later local vote that asked to adjust mills for Gallagher
+        assessment-rate cuts is a separate question from Amendment B. Official
+        records do not, by themselves, say which of those actions accounts for
+        this year&apos;s mill rate.
+      </p>
+      <p className={FULL_P}>
+        Sources:{" "}
+        <a
+          href={COLORADO_2020_BLUE_BOOK_AMENDMENT_B_ANALYSIS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          2020 Blue Book analysis of Amendment B<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {", "}
+        <a
+          href={COLORADO_SOS_2020_AMENDMENT_B_RESULTS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          Secretary of State 2020 Amendment B results<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {", "}
+        <a
+          href={SOLOMON_NEVADA_COURT_EXHIBITS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          Nevada case exhibits (Ed Solomon), including 2024 Arapahoe CVR summary<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {", "}
+        <a
+          href={DAUGHERITY_ARAPAHOE_2020_CVR_REPORT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          May 2025 report on Arapahoe County 2020 CVRs<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {", "}
+        <a
+          href={ARAPAHOE_2020_CVR_CLERK_STATEMENT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          Clerk statement on the 2020 public CVR<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {", and "}
+        <a
+          href={ARAPAHOE_2020_CVR_COUNTY_STATEMENT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={COUNTY_EXTERNAL_LINK_CLASS}
+        >
+          county statement on the 2020 public CVR<span className="sr-only"> (opens in a new tab)</span>
+        </a>.
+      </p>
+    </>
   );
 }
 

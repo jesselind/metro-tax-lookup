@@ -28,7 +28,10 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 1 : undefined,
-  reporter: isCI ? [["list"], ["html", { open: "never" }]] : "html",
+  reporter: [
+    ["./e2e/helpers/progressReporter.ts"],
+    isCI ? ["html", { open: "never" }] : ["html"],
+  ],
   /*
    * CI defaults captureGitInfo.diff to true and buffers the full `git diff` into
    * one string before truncating. County shard-tree refreshes (thousands of

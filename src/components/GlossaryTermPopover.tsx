@@ -20,6 +20,8 @@ import {
   TermMillLevyTotalBriefBody,
   TermPinBriefBody,
   TermTagBriefBody,
+  TermGallagherAmendmentBriefBody,
+  TermSigmaBriefBody,
   TermTaborBriefBody,
   TermFiscalYearBriefBody,
   TermStatuteLimitBriefBody,
@@ -53,6 +55,8 @@ type ExtraFlowGlossaryTermId =
   | "term-debt-free-schools-mill-levy"
   | "term-de-brucing"
   | "term-tabor"
+  | "term-gallagher-amendment"
+  | "term-sigma"
   | "term-eligible-electors"
   | "term-aggregate-debt"
   | "term-om-deficit"
@@ -87,6 +91,11 @@ const EXTRA_BRIEFS: Record<
     Brief: TermDeBrucingBriefBody,
   },
   "term-tabor": { title: "TABOR", Brief: TermTaborBriefBody },
+  "term-gallagher-amendment": {
+    title: "Gallagher Amendment",
+    Brief: TermGallagherAmendmentBriefBody,
+  },
+  "term-sigma": { title: "Sigma", Brief: TermSigmaBriefBody },
   "term-eligible-electors": {
     title: "Eligible electors",
     Brief: TermEligibleElectorsBriefBody,

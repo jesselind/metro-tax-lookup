@@ -55,6 +55,17 @@
       },
       "authorityChainEntryId": "cherry-creek-basin-water-quality-authority-chain",
       "millsReferenceCountyId": "arapahoe"
+    },
+    {
+      "id": "south-suburban-park-recreation",
+      "displayName": "South Suburban Park and Recreation District",
+      "lgId": "64126",
+      "levyLineCodeByCounty": {
+        "arapahoe": "4650",
+        "douglas": "4045"
+      },
+      "authorityChainEntryId": "south-suburban-park-recreation-authority-chain",
+      "millsReferenceCountyId": "arapahoe"
     }
   ]
 }

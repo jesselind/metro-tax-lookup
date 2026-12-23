@@ -45,6 +45,27 @@ export function changelogEntryBullets(entry: ChangelogEntry): string[] {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: "5.38.0",
+    date: "2026-12-23",
+    title:
+      "South Suburban Park and Recreation District authority chain and 2026 election results",
+    sections: {
+      added: [
+        "Who authorized this? for South Suburban Park and Recreation District. County tables show about 8.8 mills. 2017 votes extended existing mill levies and authorized general-obligation debt. A 2019 vote lets the district adjust that mill rate to offset Gallagher Amendment assessment-rate cuts. The trail defines the Gallagher Amendment and the 2020 Amendment B repeal, with Arapahoe certified totals, each side's published claims about the county's public 2020 cast vote record, and the Clerk's explanation of that file. How people voted is labeled Arapahoe County certified totals.",
+        "Arapahoe home page keeps a 2026 election results list after the November 3, 2026 election: what voters were asked, the Yes/No figures Arapahoe County published, and both the researchers' and the county Clerk's accounts of Arapahoe's public 2020 cast vote record.",
+      ],
+      changed: [
+        "Published Yes/No figures use the same For/Against contrast bar as the glossary and sit in the same card as what voters were asked.",
+        "Amber Changed badges on mill moves are back on Arapahoe levy tiles.",
+        "Ed Solomon's claim about the public 2020 cast vote record is spelled out in plain language in the glossary, and his cites now point to the public Nevada case exhibits folder.",
+      ],
+      removed: [
+        "Locked-report Property tax issue(s) on the ballot button and On the ballot levy badges.",
+        "Built by Jesse Lind campaign outline control under the unlocked-home search form (footer link remains).",
+      ],
+    },
+  },
+  {
     version: "5.37.0",
     date: "2026-10-26",
     title: "Cherry Creek Basin Water Quality Authority chain",

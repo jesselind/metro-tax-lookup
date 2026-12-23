@@ -10,7 +10,7 @@
  * Master trail (shared step order + chrome) + family packs (`school`, `county`,
  * `metro`, `fire`, `library`, `city`, `municipal_gid`, `regional_transportation`,
  * `local_levy`, `urban_drainage`, `conservation`, `law_enforcement`,
- * `water_quality`) inject
+ * `water_quality`, `park_recreation`) inject
  * nouns, measure kinds, budget labels, and mills takeaways. Multiple
  * authorization steps belong in `measures[]` (chronological); closed summary
  * stays one short who/when line, with optional `also` elections.
@@ -72,6 +72,10 @@ export const LAW_ENFORCEMENT_GOVERNMENT_BILL_NAME_DEFAULT = "the authority";
 
 /** Default bill wording for water_quality entries when JSON omits `governmentBillName`. */
 export const WATER_QUALITY_GOVERNMENT_BILL_NAME_DEFAULT = "the authority";
+
+/** Default bill wording for park_recreation entries when JSON omits `governmentBillName`. */
+export const PARK_RECREATION_GOVERNMENT_BILL_NAME_DEFAULT =
+  "the park and recreation district";
 
 /** Step titles shared across families (budget title comes from the pack). */
 export const STEP_TITLE_WHO_GETS = "Who gets this money?";
@@ -136,7 +140,9 @@ export type LevyAuthorityChainFamily =
   /** Title 30 art. 11 part 4 county law enforcement authority. */
   | "law_enforcement"
   /** Title 25 art. 8.5 Cherry Creek Basin Water Quality Authority. */
-  | "water_quality";
+  | "water_quality"
+  /** Title 32 art. 1 park and recreation district. */
+  | "park_recreation";
 
 /** Static open-gap copy (no entry-specific numbers). */
 export const OPEN_GAP_BODIES = {
@@ -223,6 +229,13 @@ export const OPEN_GAP_BODIES = {
    */
   "water-quality-fees-separate":
     "This trail covers the property-tax mill on your levy list. The authority also collects recreation, building-permit, and wastewater fees. Those fees are not part of this property-tax authorization trail.",
+  /**
+   * Gallagher mill-adjustment vote after statewide Amendment B (2020).
+   * Do not conclude the local vote is void or still the legal basis for
+   * this year's mill move.
+   */
+  "gallagher-repealed-later-assessment-rate-laws":
+    "In November 2020, statewide Amendment B repealed the Gallagher Amendment from the Colorado Constitution. The official Blue Book said the legislature may still lower assessment rates after that repeal, and that raising them would need a vote of the people. From the county mill table alone, we cannot say whether this year's mill change is the 2019 vote, a later assessment-rate change, or both.",
 } as const;
 
 /**
@@ -496,7 +509,7 @@ export const MILLS_STEP_BODY =
   "The county publishes one total rate for this authority each year. The figures below compare two tax years.";
 
 export type LevyAuthorityChainMillsBodyTerm = {
-  termId: "term-mill-levy" | "term-tabor";
+  termId: "term-mill-levy" | "term-tabor" | "term-gallagher-amendment";
   match: string;
 };
 
@@ -800,10 +813,18 @@ export const URBAN_DRAINAGE_MILLS_STEP_BODY =
   "Your bill uses one total mill rate for this drainage district each year.";
 
 /**
- * Shared Ballot Issue + certified-votes pack for fire, library, local_levy, and
- * urban_drainage (Voters language; AUTH-derived What changed?; trailing How
- * people voted). Optional budget chrome overrides keep local_levy from saying
- * "district".
+ * Default park and recreation "What changed?" chrome. Rate figures are
+ * AUTH-derived (same helper as fire/library). Entry `mills.stepBody` may
+ * replace this.
+ */
+export const PARK_RECREATION_MILLS_STEP_BODY =
+  "Your bill uses one total mill rate for this park and recreation district each year.";
+
+/**
+ * Shared Ballot Issue + certified-votes pack for fire, library, local_levy,
+ * urban_drainage, and park_recreation (Voters language; AUTH-derived What
+ * changed?; trailing How people voted). Optional budget chrome overrides keep
+ * local_levy from saying "district".
  */
 function ballotSpecialDistrictPack(options: {
   packLabel: string;
@@ -956,6 +977,26 @@ const URBAN_DRAINAGE_PACK: LevyAuthorityChainFamilyPack = ballotSpecialDistrictP
     "That vote set ceilings. It did not lock in one fixed share of today's total rate.",
   bondRepaymentChangeSentence:
     "Bonds may be sold over time, so the repayment part of your drainage-district tax can change.",
+});
+
+/**
+ * Park and recreation district pack (Title 32, art. 1). First consumer: South
+ * Suburban Park and Recreation District via registry
+ * `south-suburban-park-recreation` (Arapahoe AUTH `4650`, Douglas AUTH `4045`).
+ * Same trail shape as fire/library (Voters + Ballot Issue + certified votes;
+ * AUTH-derived What changed?). First trail: 2017 4B mill extension, 2017 4C
+ * GO debt, 2019 7A Gallagher mill adjustment with annual-audit condition.
+ * Amendment B (2020) is statewide context on that 7A step, not a district
+ * Ballot Issue. Do not conclude 7A is void or still this year's mill basis.
+ */
+const PARK_RECREATION_PACK: LevyAuthorityChainFamilyPack = ballotSpecialDistrictPack({
+  packLabel: "park_recreation",
+  millsStepBody: PARK_RECREATION_MILLS_STEP_BODY,
+  governmentBillNameDefault: PARK_RECREATION_GOVERNMENT_BILL_NAME_DEFAULT,
+  bondCeilingSentence:
+    "That vote set ceilings. It did not lock in one fixed share of today's total rate.",
+  bondRepaymentChangeSentence:
+    "Bonds may be sold over time, so the repayment part of your park-and-recreation tax can change.",
 });
 
 /**
@@ -1484,6 +1525,7 @@ const FAMILY_PACKS: Record<
   conservation: CONSERVATION_PACK,
   law_enforcement: LAW_ENFORCEMENT_PACK,
   water_quality: WATER_QUALITY_PACK,
+  park_recreation: PARK_RECREATION_PACK,
 };
 
 export function getAuthorityChainFamilyPack(
@@ -1494,9 +1536,10 @@ export function getAuthorityChainFamilyPack(
 
 /**
  * Metro, fire, library, city, municipal_gid, regional_transportation,
- * local_levy, urban_drainage, conservation, law_enforcement, and
- * water_quality: What changed? mill figures come from the AUTH series (not
- * hand-authored current/prior fields). School and county still author mills.
+ * local_levy, urban_drainage, conservation, law_enforcement, water_quality,
+ * and park_recreation: What changed? mill figures come from the AUTH series
+ * (not hand-authored current/prior fields). School and county still author
+ * mills.
  */
 export function usesAuthDerivedMills(
   family: LevyAuthorityChainFamily,
@@ -1512,7 +1555,8 @@ export function usesAuthDerivedMills(
     family === "urban_drainage" ||
     family === "conservation" ||
     family === "law_enforcement" ||
-    family === "water_quality"
+    family === "water_quality" ||
+    family === "park_recreation"
   );
 }
 
@@ -1520,8 +1564,8 @@ export function usesAuthDerivedMills(
  * Metro, city, municipal_gid, regional_transportation, conservation,
  * law_enforcement, and water_quality fold approval / vote facts onto each
  * measure step so several authorizations stay chronological. School, county,
- * fire, library, local_levy, and urban_drainage keep a trailing How people
- * voted step for certified totals.
+ * fire, library, local_levy, urban_drainage, and park_recreation keep a
+ * trailing How people voted step for certified totals.
  */
 export function foldsApprovalOntoMeasures(
   family: LevyAuthorityChainFamily,

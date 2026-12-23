@@ -95,6 +95,46 @@ export const COLORADO_DOR_TABOR_URL = "https://tax.colorado.gov/tabor";
 export const COLORADO_LEG_TABOR_URL =
   "https://content.leg.colorado.gov/content/tabor";
 
+/** 2020 Blue Book (Legislative Council Research Publication No. 748-1). */
+export const COLORADO_2020_BLUE_BOOK_URL =
+  "https://content.leg.colorado.gov/sites/default/files/blue_book_english_for_web_2020_1.pdf";
+
+/** Amendment B summary and analysis (viewer page 14; printed page 8). */
+export const COLORADO_2020_BLUE_BOOK_AMENDMENT_B_ANALYSIS_URL = `${COLORADO_2020_BLUE_BOOK_URL}#page=14`;
+
+/** Secretary of State 2020 general abstract: Amendment B county and statewide totals. */
+export const COLORADO_SOS_2020_AMENDMENT_B_RESULTS_URL =
+  "https://www.coloradosos.gov/pubs/elections/Results/Abstract/2020/general/amendProp.html";
+
+/** Arapahoe Clerk 2020 Official Summary: Amendment B yes/no (viewer page 12). */
+export const ARAPAHOE_2020_OFFICIAL_SUMMARY_AMENDMENT_B_URL =
+  "https://files.arapahoeco.gov/Your%20County/Arapahoe%20Votes/Documents/Records%20And%20data/Past%20Elections%20File%20Library/2020/2020%20General%20Official%20Summary%20Report.pdf#page=12";
+
+/** Clerk: Yale professor reported public 2020 CVR redaction errors (Oct 2024 / Feb 2025). */
+export const ARAPAHOE_2020_CVR_CLERK_STATEMENT_URL =
+  "https://www.arapahoeco.gov/news_detail_votes_T90_R1077.php";
+
+/** County: public 2020 CVR row-misalignment; official CVR and certified results unchanged. */
+export const ARAPAHOE_2020_CVR_COUNTY_STATEMENT_URL =
+  "https://www.arapahoeco.gov/news_detail_votes_T90_R1078.php";
+
+/**
+ * Ed Solomon Nevada case materials (2024 Arapahoe 2020 CVR summary, court
+ * exhibits, later Arapahoe file write-ups). Public Google Drive folder.
+ * The former operationsunlight.com PDF URL redirects to a non-election
+ * placeholder site (verified Dec 2026); do not link that host.
+ */
+export const SOLOMON_NEVADA_COURT_EXHIBITS_URL =
+  "https://drive.google.com/drive/folders/1yfHcPYe-jvdKzFdUImfwx3AsVphlefOI";
+/**
+ * May 2025 report (Walter C. Daugherity, ed.) on Arapahoe 2020 public CVR
+ * Amendment B crosstabs and the 2025 replacement file.
+ * Hosted by former Sen. Kevin Lundberg (press-conference co-host). The
+ * mycoloradogop.org copy 404s.
+ */
+export const DAUGHERITY_ARAPAHOE_2020_CVR_REPORT_URL =
+  "https://kevinlundberg.com/wp-content/uploads/2025/05/2025-0526-Daugherity-Report.Final_.pdf";
+
 /**
  * Colorado Division of Local Government: statutory 5.5% property tax revenue
  * limit (Annual Levy Law). States this is not a TABOR limit.

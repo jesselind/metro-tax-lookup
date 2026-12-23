@@ -28,10 +28,6 @@ import {
 import { HomeLatestAuthorityChainCards } from "@/components/HomeLatestAuthorityChainCards";
 import { HomeWhyTaxesGoUpTeaching } from "@/components/HomeWhyTaxesGoUpTeaching";
 import { PropertyWhyTaxesGoUpSection } from "@/components/PropertyWhyTaxesGoUpSection";
-import {
-  CampaignSiteLink,
-  hasCampaignSiteLink,
-} from "@/components/CampaignSiteLink";
 import { InlineErrorCallout } from "@/components/InlineErrorCallout";
 import { DataLoadErrorCallout } from "@/components/DataLoadErrorCallout";
 import { MailContactCard } from "@/components/MailContactCard";
@@ -76,7 +72,10 @@ import {
   buildHomeLandingJumps,
   type HomeLandingJump,
 } from "@/lib/homeLandingJumps";
-import { ballotProposalNoticeHomeEntriesForCounty } from "@/lib/ballotProposalNotice";
+import {
+  ballotProposalNoticeHomeEntriesForCounty,
+  countyShowsBallotProposalHomeList,
+} from "@/lib/ballotProposalNotice";
 import { latestArapahoeAuthorityChainCardsForHome } from "@/lib/levyAuthorityChain";
 import { parcelRecordSubsectionPresence } from "@/lib/parcelRecordSubsectionPresence";
 import { btnOutlinePrimaryMd } from "@/lib/buttonClasses";
@@ -156,7 +155,6 @@ import {
   safeCountyCompsGridPdfUrl,
   safeCountyParcelRecordUrl,
 } from "@/lib/safeExternalHref";
-import { SITE_CONFIG } from "@/lib/siteConfig";
 import { parcelAssessedForDollarEstimate } from "@/lib/annualTaxFromAssessedMills";
 import {
   estimatedAnnualPropertyTaxDollars as resolveEstimatedAnnualPropertyTaxDollars,
@@ -418,14 +416,11 @@ export function HomeParcelAddressLookup({
 
   /** County whose TABOR Notice list appears on the unlocked home form. */
   const homeBallotNoticeCountyId = useMemo((): string | null => {
-    if (countySearchScope.kind === "county") {
-      const id = countySearchScope.countyId;
-      return countyConfigById(id)?.features.ballotProposalNotice ? id : null;
-    }
-    return countyConfigById(CAMPAIGN_DEFAULT_COUNTY_ID)?.features
-      .ballotProposalNotice
-      ? CAMPAIGN_DEFAULT_COUNTY_ID
-      : null;
+    const id =
+      countySearchScope.kind === "county"
+        ? countySearchScope.countyId
+        : CAMPAIGN_DEFAULT_COUNTY_ID;
+    return countyShowsBallotProposalHomeList(id) ? id : null;
   }, [countySearchScope]);
   const activeCompsPresentation = countyFeaturePresentation(
     "compsPdf",
@@ -1733,6 +1728,9 @@ export function HomeParcelAddressLookup({
       : [];
     return buildHomeLandingJumps({
       showBallotNotice: ballotEntries.length > 0,
+      ballotNoticeLive: ballotEntries.some(
+        (entry) => entry.presentation === "urgent",
+      ),
       showAuthorityChains: latestArapahoeAuthorityChainCardsForHome().length > 0,
     });
   }, [addressSearchLocked, homeBallotNoticeCountyId]);
@@ -2606,14 +2604,6 @@ export function HomeParcelAddressLookup({
           <HomeBallotProposalNoticeJumpButton
             countyId={homeBallotNoticeCountyId}
           />
-          {hasCampaignSiteLink() ? (
-            <div className="mt-4 flex justify-center">
-              {/* FORK REQUIRED: SITE_CONFIG.campaignHomeDisclosureLabel + campaignSiteUrl */}
-              <CampaignSiteLink variant="outline">
-                {SITE_CONFIG.campaignHomeDisclosureLabel}
-              </CampaignSiteLink>
-            </div>
-          ) : null}
           <hr className="mt-8 border-0 border-t border-slate-300" />
           <HomeWhyTaxesGoUpTeaching />
           {homeBallotNoticeCountyId ? (

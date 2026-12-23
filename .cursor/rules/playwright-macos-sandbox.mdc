@@ -1,5 +1,5 @@
 ---
-description: Playwright macOS: PLAYWRIGHT_BROWSERS_PATH + all; skip local Firefox on macOS 27
+description: Playwright macOS - PLAYWRIGHT_BROWSERS_PATH + full_network for local e2e
 alwaysApply: true
 ---
 
@@ -7,24 +7,15 @@ alwaysApply: true
 
 Vitest and `next dev` do **not** run the production TypeScript gate (`tsconfig` includes `*.test.ts`). Before CI-style e2e locally, run `npm run typecheck` and a fresh `npm run build`.
 
-Use `required_permissions: ["all"]` and:
+Stay in the Cursor sandbox. Use `required_permissions: ["full_network"]`, not `["all"]`, and:
 
 ```bash
-PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" CI=1 npm run test:e2e -- --project=chromium --project=webkit
+PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" CI=1 npm run test:e2e
 ```
 
-Same prefix for `npx playwright test ...`. Cursor's sandbox path under `cursor-sandbox-cache` is empty: that is not a missing install. Only suggest `npx playwright install` if failure is against `$HOME/Library/Caches/ms-playwright`. Inspect the first launch failure before cross-browser retries.
+Run e2e in the foreground with the output unfiltered. Do not pipe e2e through `tail`, `head`, or `rg`; those hide each test as it finishes. `e2e/helpers/progressReporter.ts` prints one line per finished test as "12 of 216", so the owner can see progress and the total while the suite runs. Do not replace that reporter with `list`.
 
-## Local Firefox (macOS 27) — do not run until fixed
-
-On **macOS 27** (darwin 27), Playwright **Firefox fails locally** (often **0ms** launch / immediate fail) even after updating Playwright and reinstalling browsers under `$HOME/Library/Caches/ms-playwright`. **CI Linux Firefox still runs and is the Firefox signal.**
-
-Until this host issue is resolved:
-
-- **Do not** run `--project=firefox` or a full three-browser local suite on this machine.
-- Local CI-style / final-checks e2e: **chromium + webkit only** (command above).
-- Do **not** treat local Firefox failure as a product regression or as a reason to `npx playwright install` again.
-- When the user asks for full browser e2e locally, run chromium+webkit and note that Firefox is deferred to CI.
+Omit project flags to run Chromium, Firefox, and WebKit (same as CI). Same `PLAYWRIGHT_BROWSERS_PATH` prefix for `npx playwright test ...`. Cursor's sandbox path under `cursor-sandbox-cache` is empty: that is not a missing install. Only suggest `npx playwright install` if failure is against `$HOME/Library/Caches/ms-playwright`. Inspect the first launch failure before cross-browser retries.
 
 Default `test:e2e` excludes `@live-sources` (third-party URL probes). For cite health only: `CI=1 npm run test:e2e:live-sources` (Chromium request-only; no app build required).
 

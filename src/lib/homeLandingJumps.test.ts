@@ -10,6 +10,7 @@ import {
   HOME_LATEST_AUTHORITY_CHAINS_SECTION_ID,
   HOME_WHY_TAXES_GO_UP_SECTION_ID,
 } from "@/lib/homeLandingJumps";
+import { HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL } from "@/content/ballotProposalNoticeCopy";
 import { HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID } from "@/lib/ballotProposalNotice";
 
 describe("buildHomeLandingJumps", () => {
@@ -34,7 +35,12 @@ describe("buildHomeLandingJumps", () => {
       "ballot-notice",
       "authority-chains",
     ]);
+    expect(jumps[2]?.label).toBe(HOME_BALLOT_PROPOSAL_ARCHIVE_NAV_LABEL);
     expect(jumps[2]?.focusId).toBe(HOME_BALLOT_PROPOSAL_NOTICE_SECTION_ID);
+    expect(jumps[2]?.emphasized).toBe(true);
     expect(jumps[3]?.focusId).toBe(HOME_LATEST_AUTHORITY_CHAINS_SECTION_ID);
+    expect(jumps[0]?.emphasized).toBeUndefined();
+    expect(jumps[3]?.emphasized).toBeUndefined();
+
   });
 });

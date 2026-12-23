@@ -54,7 +54,9 @@ export const SITE_CONFIG = {
 
   /**
    * FORK REQUIRED with {@link SITE_CONFIG.campaignSiteUrl}.
-   * Full label for the sitewide footer outline control (entire control is the link).
+   * Full label for the sitewide footer outline control (entire control is the
+   * link). Not shown under the unlocked-home search form; footer (and privacy)
+   * keep the campaign site reachable while it stays useful post-election.
    */
   campaignHomeDisclosureLabel:
     "Built by Jesse Lind for his Arapahoe County Assessor campaign",

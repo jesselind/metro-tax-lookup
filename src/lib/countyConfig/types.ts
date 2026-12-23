@@ -145,18 +145,24 @@ export type CountyFeatures = {
    */
   millRateChangedBadge: boolean;
   /**
-   * White **On the ballot** badge on matching levy tiles + ballot-proposal
-   * section at the top of the levy detail dialog (below header mills/%, above
-   * the YoY % box). Curated rows live in
-   * `public/data/{countyId}-ballot-proposal-notice.json` (Arapahoe: Nov 2026
-   * Clerk & Recorder TABOR Notice). Set **false** after the election (or when
-   * this county has no Notice coverage) to hide badge + section without
-   * deleting the JSON.
+   * Live TABOR Notice urgency chrome: white **On the ballot** badge, home /
+   * locked-report red jumps, and unlocked-home measure list. Curated rows live
+   * in `public/data/{countyId}-ballot-proposal-notice.json`. Set **false** after
+   * the election. Pair with {@link CountyFeatures.ballotProposalNoticeArchive}
+   * when the levy-detail past-tense panel should stay.
    *
    * Flip with {@link CountyFeatures.millRateChangedBadge} in the county file.
    * Lookup: `src/lib/ballotProposalNotice.ts`. Docs: `docs/county-config.md`.
    */
   ballotProposalNotice: boolean;
+  /**
+   * Past-tense Notice archive: unlocked-home results list and matching levy
+   * details (what voters were asked; published Yes/No; Notice PDF cites). No
+   * red jumps, no **On the ballot** badge, and no "you'll pay $X more" parcel
+   * line (that would imply the ask took effect). Arapahoe **true** after Nov 2026; Douglas **false**. Keep the JSON
+   * when this is on. Lookup: `src/lib/ballotProposalNotice.ts`.
+   */
+  ballotProposalNoticeArchive: boolean;
 };
 
 export type CountyFeatureKey = keyof CountyFeatures;

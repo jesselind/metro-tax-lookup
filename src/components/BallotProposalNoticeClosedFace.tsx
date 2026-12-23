@@ -6,16 +6,57 @@
 "use client";
 
 /**
- * Shared always-visible ballot-proposal closed face: red eyebrow + warning
- * triangle, election heading, optional Notice dollar/mill hook. Used on levy
- * modal panels and the home county Notice list.
+ * Shared ballot-proposal closed face: optional warning triangle + eyebrow,
+ * election heading, optional Notice hook. Archive measure cards use neutral
+ * tone and no triangle; home section head + integrity block keep urgent chrome.
  */
 import { BallotProposalWarningTriangleIcon } from "@/components/BallotProposalWarningTriangleIcon";
 import {
   BALLOT_PROPOSAL_NOTICE_EYEBROW_CLASS,
   BALLOT_PROPOSAL_NOTICE_EYEBROW_ICON_CLASS,
+  BALLOT_PROPOSAL_NOTICE_EYEBROW_NEUTRAL_CLASS,
 } from "@/lib/toolFlowStyles";
 import type { ReactNode } from "react";
+
+export type BallotProposalNoticeChromeTone = "urgent" | "neutral";
+
+type EyebrowProps = {
+  children: ReactNode;
+  tone?: BallotProposalNoticeChromeTone;
+  showWarningIcon?: boolean;
+  centered?: boolean;
+  id?: string;
+  /** Semantic wrapper (e.g. integrity block `h3`). */
+  as?: "p" | "h3" | "h4";
+};
+
+export function BallotProposalNoticeEyebrow({
+  children,
+  tone = "urgent",
+  showWarningIcon = true,
+  centered = false,
+  id,
+  as: Tag = "p",
+}: EyebrowProps) {
+  const baseEyebrow =
+    tone === "urgent"
+      ? BALLOT_PROPOSAL_NOTICE_EYEBROW_CLASS
+      : BALLOT_PROPOSAL_NOTICE_EYEBROW_NEUTRAL_CLASS;
+  const eyebrowClass = centered
+    ? `${baseEyebrow} flex-wrap justify-center text-center`
+    : baseEyebrow;
+
+  return (
+    <Tag id={id} className={eyebrowClass}>
+      {showWarningIcon ? (
+        <span className={BALLOT_PROPOSAL_NOTICE_EYEBROW_ICON_CLASS} aria-hidden>
+          <BallotProposalWarningTriangleIcon className="block size-full" />
+        </span>
+      ) : null}
+      {children}
+    </Tag>
+  );
+}
 
 type Props = {
   eyebrow: string;
@@ -25,6 +66,9 @@ type Props = {
   headingId?: string;
   /** Home section lead: center eyebrow + election heading (levy modal stays left). */
   centered?: boolean;
+  tone?: BallotProposalNoticeChromeTone;
+  /** Live urgency and home section head; off on archive measure cards. */
+  showWarningIcon?: boolean;
 };
 
 export function BallotProposalNoticeClosedFace({
@@ -33,22 +77,27 @@ export function BallotProposalNoticeClosedFace({
   summary = null,
   headingId,
   centered = false,
+  tone = "urgent",
+  showWarningIcon = true,
 }: Props) {
-  const eyebrowClass = centered
-    ? `${BALLOT_PROPOSAL_NOTICE_EYEBROW_CLASS} flex-wrap justify-center text-center`
-    : BALLOT_PROPOSAL_NOTICE_EYEBROW_CLASS;
-  const headingClass = centered
-    ? "mt-2 text-center text-xl font-semibold tracking-tight text-balance text-red-950 sm:text-2xl"
-    : "mt-2 text-xl font-semibold tracking-tight text-balance text-red-950 sm:text-2xl";
+  const headingClass =
+    tone === "urgent"
+      ? centered
+        ? "mt-2 text-center text-xl font-semibold tracking-tight text-balance text-red-950 sm:text-2xl"
+        : "mt-2 text-xl font-semibold tracking-tight text-balance text-red-950 sm:text-2xl"
+      : centered
+        ? "mt-2 text-center text-xl font-semibold tracking-tight text-balance text-slate-900 sm:text-2xl"
+        : "mt-2 text-xl font-semibold tracking-tight text-balance text-slate-900 sm:text-2xl";
 
   return (
     <>
-      <p className={eyebrowClass}>
-        <span className={BALLOT_PROPOSAL_NOTICE_EYEBROW_ICON_CLASS} aria-hidden>
-          <BallotProposalWarningTriangleIcon className="block size-full" />
-        </span>
+      <BallotProposalNoticeEyebrow
+        tone={tone}
+        showWarningIcon={showWarningIcon}
+        centered={centered}
+      >
         {eyebrow}
-      </p>
+      </BallotProposalNoticeEyebrow>
       {headingId ? (
         <h4 id={headingId} className={headingClass}>
           {heading}

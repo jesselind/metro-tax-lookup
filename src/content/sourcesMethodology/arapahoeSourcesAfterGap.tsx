@@ -259,7 +259,7 @@ export function ArapahoeSourcesAfterGap({
         {" "}
         section) so you can see where we looked and why the ideal PDF is not
         linked. Typical deep-links include county rate tables, election
-        notices, Official Summary reports, and budget PDFs when published. For
+        notices, Official Summary reports, and budget PDFs when published. For For
         Arapahoe County Ballot Issue 1A, the mills step pairs Tax Years 2023
         and 2024 (temporary tax credit ended; maximum rate unchanged), not the
         latest year-over-year pair alone. Some jargon (for example{" "}
@@ -309,6 +309,17 @@ export function ArapahoeSourcesAfterGap({
           public/data/levy-authority-chain-entries.json
         </code>. The home address search shows the latest three Arapahoe-related
         trails from that file.
+      </p>
+      <p className="mt-3 text-slate-700">
+        <strong className="font-semibold text-slate-900">
+          2026 election results:
+        </strong>{" "}
+        After the November 3, 2026 election, the Arapahoe home page keeps a
+        list of what voters were asked on property-tax measures. The Yes and
+        No figures there are what Arapahoe County published on November 4,
+        2026. They are not a certified Official Summary Report (the
+        county&apos;s final certified count), and they cover Arapahoe County
+        ballots only.
       </p>
       {unlocatedAuthorityChainSources.length > 0 ? (
         <details

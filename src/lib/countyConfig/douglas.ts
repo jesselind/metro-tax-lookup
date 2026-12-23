@@ -76,6 +76,7 @@ export const DOUGLAS_COUNTY_CONFIG: CountyConfig = {
     propertyDataAccuracyWarning: false,
     millRateChangedBadge: true,
     ballotProposalNotice: false,
+    ballotProposalNoticeArchive: false,
   },
   knownFailures: {
     compsPdfHostedFiles: false,

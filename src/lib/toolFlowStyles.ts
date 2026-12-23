@@ -547,6 +547,10 @@ export const BALLOT_PROPOSAL_NOTICE_PANEL_URGENT_CLASS =
 export const BALLOT_PROPOSAL_NOTICE_EYEBROW_CLASS =
   "flex items-center gap-2 text-lg font-extrabold uppercase leading-none tracking-wide text-red-800 sm:gap-2.5 sm:text-xl";
 
+/** Archive measure cards: ask line without warning chrome (triangle lives on section head). */
+export const BALLOT_PROPOSAL_NOTICE_EYEBROW_NEUTRAL_CLASS =
+  "flex items-center gap-2 text-sm font-bold uppercase leading-none tracking-wide text-slate-700 sm:text-base";
+
 /** Warning triangle slot beside the ballot eyebrow. */
 export const BALLOT_PROPOSAL_NOTICE_EYEBROW_ICON_CLASS =
   "inline-flex size-7 shrink-0 items-center justify-center text-red-600 sm:size-8";
@@ -558,6 +562,20 @@ export const BALLOT_PROPOSAL_NOTICE_PANEL_NEUTRAL_CLASS =
 /** Home address-search jump to the county Notice list (solid red; full width). */
 export const HOME_BALLOT_PROPOSAL_NOTICE_JUMP_BUTTON_CLASS =
   "w-full cursor-pointer rounded-md border border-red-900/30 bg-red-700 px-5 py-3 text-lg font-bold uppercase leading-snug tracking-wide text-white shadow-md shadow-red-950/15 transition-colors hover:bg-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600/45 focus-visible:ring-offset-2";
+
+/**
+ * Post-election home jump to the 2026 election results list (slate,
+ * not red urgency). Full width under the search form.
+ */
+export const HOME_BALLOT_PROPOSAL_ARCHIVE_JUMP_BUTTON_CLASS =
+  "w-full cursor-pointer rounded-md border-2 border-slate-700 bg-slate-100 px-5 py-3 text-lg font-bold leading-snug tracking-tight text-slate-900 transition-colors hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600/40 focus-visible:ring-offset-2";
+
+/**
+ * Sticky unlocked-home title-bar jump for the archive ballot list: solid white
+ * button on the slate-700 bar so it reads as a control, not another quiet link.
+ * Not live-election red.
+ */
+export const HOME_LANDING_JUMP_EMPHASIZED_CLASS = `cursor-pointer ${RADIUS_CONTROL_CLASS} border-2 border-white bg-white px-3 py-2 text-left text-base font-bold leading-snug text-slate-900 shadow-sm transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-700`;
 
 /** Red county-gap badge (e.g. Prior $ missing on mill chart). Light fill + dark text, same recipe as Changed. */
 export const COUNTY_SERVICE_GAP_BADGE_TONE_CLASS =

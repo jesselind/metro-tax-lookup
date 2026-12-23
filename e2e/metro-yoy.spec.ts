@@ -87,7 +87,7 @@ test.describe("Metro year-over-year UI", () => {
     await expect(page.locator(`#${PARCEL_RECORD_SALE_HISTORY_ID}`)).toBeFocused();
   });
 
-  test("AUTH history change hides Changed on Arapahoe tiles during ballot Notice period", async ({
+  test("AUTH history change shows Changed on Arapahoe tiles after the ballot Notice period", async ({
     page,
   }) => {
     await installSyntheticCountyData(page, { includeAuthYoY: true });
@@ -95,15 +95,15 @@ test.describe("Metro year-over-year UI", () => {
     await searchSyntheticAddress(page);
 
     await expect(page.getByText(nonMetroAuthorityLabel)).toBeVisible();
-    // Arapahoe features.millRateChangedBadge is false while ballotProposalNotice is on.
-    await expect(page.getByText("Changed", { exact: true })).toHaveCount(0);
+    // Arapahoe features.millRateChangedBadge is back on after the Nov 2026 election.
+    await expect(page.getByText("Changed", { exact: true }).first()).toBeVisible();
     await expect(
       page.getByText("Your property tax bill changed from last year."),
     ).toHaveCount(0);
 
     // Rent still opens details; YoY box in the dialog is unchanged.
     await page.getByRole("radio", { name: "I Rent" }).click();
-    await expect(page.getByText("Changed", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Changed", { exact: true }).first()).toBeVisible();
     await page.getByRole("radio", { name: "I Own" }).click();
 
     await viewDistrictDetailsButton(page, nonMetroAuthorityLabel).click();
@@ -189,15 +189,15 @@ test.describe("Metro year-over-year UI", () => {
     await searchSyntheticAddress(page);
 
     await expect(page.getByText(metroAuthorityLabel)).toBeVisible();
-    // Arapahoe millRateChangedBadge off during Nov 2026 TABOR Notice period.
-    await expect(page.getByText("Changed", { exact: true })).toHaveCount(0);
+    // Arapahoe millRateChangedBadge is back on after the Nov 2026 election.
+    await expect(page.getByText("Changed", { exact: true }).first()).toBeVisible();
     await expect(
       page.getByText("Your property tax bill changed from last year."),
     ).toHaveCount(0);
 
     const firstChangedTile = page.locator("#levy-tile-first-rate-change");
     await expect(firstChangedTile).toBeVisible();
-    await expect(firstChangedTile).not.toContainText(MILL_LEVY_CHANGED_LABEL);
+    await expect(firstChangedTile).toContainText(MILL_LEVY_CHANGED_LABEL);
 
     // Tax year note when years differ; stack Total shows estimated dollars.
     await expect(page.getByText(/Tax year is 2025/)).toBeVisible();

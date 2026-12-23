@@ -18,6 +18,7 @@ import {
   TermDeBrucingFullBody,
   TermMillLevyFullBody,
   TermLgIdFullBody,
+  TermGallagherAmendmentFullBody,
   TermSpecialDistrictsFullBody,
   TermTaborFullBody,
   TermTaxEntityFullBody,
@@ -850,6 +851,18 @@ export function TermDeBrucingAside() {
   );
 }
 
+export function TermGallagherAmendmentAside() {
+  return (
+    <TermAside
+      id="term-gallagher-amendment"
+      title="Gallagher Amendment"
+      titleId="term-gallagher-amendment-title"
+    >
+      <TermGallagherAmendmentFullBody />
+    </TermAside>
+  );
+}
+
 export function TermSpecialDistrictsAside() {
   return (
     <TermAside
@@ -919,6 +932,7 @@ export function AllTermDefinitionAsides() {
       <TermDataMartAside />
       <TermDeBrucingAside />
       <TermDebtFreeSchoolsMillLevyAside />
+      <TermGallagherAmendmentAside />
       <TermNovCompsImprovementStyleAside />
       <TermNovCompsImprovementTypeAside />
       <TermJsonAside />
