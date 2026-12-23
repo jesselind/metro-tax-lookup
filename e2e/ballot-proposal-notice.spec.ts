@@ -158,10 +158,18 @@ test.describe("Arapahoe Nov 2026 ballot-proposal Notice (post-election archive)"
     await expect(dialog.getByText(/You'll pay .+ more per year/i)).toHaveCount(
       0,
     );
-
-    await dialog
+    // The closed-face eyebrow also reads "What voters were asked", so check
+    // the measure summary inside the disclosure itself.
+    const disclosure = dialog.locator("details").filter({
+      has: page.getByText(BALLOT_PROPOSAL_NOTICE_DISCLOSURE, { exact: true }),
+    });
+    const measureSummary = disclosure.getByText(
+      /Voters were asked to raise District taxes by \$105,000/,
+    );
+    await expect(measureSummary).toBeHidden();
+    await disclosure
       .getByText(BALLOT_PROPOSAL_NOTICE_DISCLOSURE, { exact: true })
       .click();
-    await expect(dialog.getByText(/Voters were asked/i).first()).toBeVisible();
+    await expect(measureSummary).toBeVisible();
   });
 });

@@ -259,7 +259,7 @@ export function ArapahoeSourcesAfterGap({
         {" "}
         section) so you can see where we looked and why the ideal PDF is not
         linked. Typical deep-links include county rate tables, election
-        notices, Official Summary reports, and budget PDFs when published. For For
+        notices, Official Summary reports, and budget PDFs when published. For
         Arapahoe County Ballot Issue 1A, the mills step pairs Tax Years 2023
         and 2024 (temporary tax credit ended; maximum rate unchanged), not the
         latest year-over-year pair alone. Some jargon (for example{" "}

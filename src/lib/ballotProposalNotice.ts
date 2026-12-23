@@ -82,6 +82,7 @@ export type BallotProposalMeasureTone = "increase" | "effective_increase";
  * Not labeled certified until an Official Summary Report is wired.
  * `asOfLabel`, `precinctsReportingLabel`, and `reportingComplete` record
  * provenance for curators; the published-result face does not show them.
+ * The face does not judge whether precinct reporting was complete.
  */
 export type BallotProposalPublishedResult = {
   asOfLabel: string;

@@ -51,7 +51,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       "South Suburban Park and Recreation District authority chain and 2026 election results",
     sections: {
       added: [
-        "Who authorized this? for South Suburban Park and Recreation District. County tables show about 8.8 mills. 2017 votes extended existing mill levies and authorized general-obligation debt. A 2019 vote lets the district adjust that mill rate to offset Gallagher Amendment assessment-rate cuts. The trail defines the Gallagher Amendment and the 2020 Amendment B repeal, with Arapahoe certified totals, each side's published claims about the county's public 2020 cast vote record, and the Clerk's explanation of that file. How people voted is labeled Arapahoe County certified totals.",
+        "Who authorized this? for South Suburban Park and Recreation District. County tables show about 8.8 mills. The trail explains the votes and state law behind that levy.",
         "Arapahoe home page keeps a 2026 election results list after the November 3, 2026 election: what voters were asked, the Yes/No figures Arapahoe County published, and both the researchers' and the county Clerk's accounts of Arapahoe's public 2020 cast vote record.",
       ],
       changed: [
